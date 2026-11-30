@@ -11,7 +11,7 @@
   <meta property="og:description" content="Исследуем возможности пульсовой волны. Приглашаем врачей к диалогу.">
   <meta property="og:image" content="https://ronn.cc/peroppg/social.svg">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./main.css?v=610968f310e8">
+  <link rel="stylesheet" href="./main.css?v=8d6152b5572f">
   <title>Perolab Multiwavelength-PPG · Новый подход к неинвазивному мониторингу здоровья.</title>
 </head>
 <body>
@@ -57,15 +57,16 @@
       </div>
       <div class="hero-insights">
       <div class="optical-caption" data-active="false"><strong data-i18n="opticalTitle">Отражательная PPG</strong>
-        <svg class="ppg-detail" viewBox="0 0 360 220" role="img" aria-label="Увеличенная схема: источник и детектор находятся с одной стороны пальца. Свет рассеивается внутри тканей и возвращается к детектору." data-i18n-aria="opticalDetailLabel">
+        <svg class="ppg-detail" viewBox="0 0 360 260" role="img" aria-label="Схема отражательной PPG: свет от источника рассеивается в тканях пальца и возвращается к прямоугольному детектору. Массив фильтров внутри детектора выделяет спектральные каналы." data-i18n-aria="opticalDetailLabel">
           <defs>
             <!-- Side silhouette sampled from the same index-finger GLB as the main scene. -->
             <path id="ppg-finger-outline" d="M30.2 65.3C34.2 65.6 45.5 67.0 54.0 67.2C62.5 67.5 72.1 67.2 81.2 66.7C90.3 66.2 100.5 64.6 108.4 64.0C116.3 63.5 120.9 63.5 128.8 63.6C136.7 63.7 146.9 64.3 156.0 64.6C165.1 65.0 174.1 65.7 183.2 65.6C192.3 65.5 202.5 64.6 210.4 64.1C218.3 63.6 224.0 62.9 230.8 62.4C237.6 62.0 244.4 61.2 251.2 61.4C258.0 61.6 265.4 62.8 271.6 63.4C277.8 64.0 282.9 65.1 288.6 65.2C294.3 65.2 300.8 64.1 305.6 63.8C310.4 63.6 314.2 63.6 317.2 63.8C320.2 64.1 322.5 65.1 323.6 65.4Q333 74 323.6 85.0C322.5 86.4 320.2 91.0 317.2 93.7C314.2 96.4 310.4 98.0 305.6 101.1C300.8 104.1 294.3 109.5 288.6 111.9C282.9 114.3 277.8 114.1 271.6 115.5C265.4 117.0 258.0 119.3 251.2 120.4C244.4 121.4 237.6 121.1 230.8 121.9C224.0 122.7 218.3 123.6 210.4 125.1C202.5 126.6 192.3 129.7 183.2 131.0C174.1 132.2 165.1 132.6 156.0 132.7C146.9 132.8 136.7 131.2 128.8 131.6C120.9 132.1 116.3 134.5 108.4 135.4C100.5 136.3 90.3 136.7 81.2 137.2C72.1 137.6 62.5 137.5 54.0 138.2C45.5 138.9 34.2 141.0 30.2 141.5Z"/>
             <clipPath id="ppg-finger-clip"><use href="#ppg-finger-outline"/></clipPath>
             <linearGradient id="ppg-finger-glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#67b8a2" stop-opacity=".14"/><stop offset=".55" stop-color="#2b6858" stop-opacity=".08"/><stop offset="1" stop-color="#90c9b3" stop-opacity=".16"/></linearGradient>
-            <radialGradient id="ppg-scatter-glow"><stop stop-color="#d6ecc3" stop-opacity=".16"/><stop offset="1" stop-color="#d6ecc3" stop-opacity="0"/></radialGradient>
-            <marker id="ppg-in-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#ffd28b"/></marker>
-            <marker id="ppg-return-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#89dfee"/></marker>
+            <radialGradient id="ppg-scatter-glow"><stop stop-color="#ffffff" stop-opacity=".23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+            <marker id="ppg-in-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#ffffff"/></marker>
+            <marker id="ppg-return-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0 5 2.5 0 5Z" fill="#ffffff"/></marker>
+            <linearGradient id="ppg-white-fan" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#ffffff" stop-opacity=".025"/></linearGradient>
           </defs>
           <text x="30" y="29" class="ppg-tissue-label" data-i18n="fingerTissue">Ткани пальца</text>
           <use href="#ppg-finger-outline" class="ppg-finger-surface"/>
@@ -87,16 +88,44 @@
             <path class="ppg-scatter-rays" d="M225 94 209 82M225 94 226 75M225 94 242 81M225 94 245 102M225 94 221 113M225 94 205 101"/>
             <circle class="ppg-scatter" cx="225" cy="94" r="11"/>
           </g>
-          <path class="ppg-flow ppg-incoming" d="M215 135C199 118 202 104 216 98" marker-end="url(#ppg-in-arrow)"/>
-          <path class="ppg-flow ppg-returning" d="M233 93C255 83 276 95 278 113" marker-end="url(#ppg-return-arrow)"/>
-          <path class="ppg-sensor-base" d="M178 158 309 129M216 146V150M278 128V136"/>
-          <rect x="202" y="135" width="27" height="11" rx="3" fill="#d7aa70" fill-opacity=".85" stroke="#ffdba7" stroke-opacity=".65"/>
-          <rect x="265" y="117" width="27" height="11" rx="3" fill="#28586b" stroke="#a1e4ed" stroke-width="1.5"/>
-          <path class="ppg-label-leader" d="M216 150V164L151 177M278 136V169L286 177"/>
-          <text x="151" y="203" text-anchor="middle" class="ppg-source-text" data-i18n="emitterLabel">Источник</text>
-          <text x="286" y="203" text-anchor="middle" class="ppg-detector-text" data-i18n="detectorLabel">Детектор</text>
+          <!-- White illumination stays white through the tissue. Spectral
+               selection is represented only inside the rectangular detector. -->
+          <path class="ppg-white-fan" d="M202 144C190 122 187 100 202 86Q225 78 247 96C244 117 234 134 226 144Z"/>
+          <g class="ppg-white-ray-halos" aria-hidden="true">
+            <path d="M207 144C197 121 191 104 203 88"/>
+            <path d="M215 144C207 121 213 106 225 94"/>
+            <path d="M223 144C225 122 237 108 246 98"/>
+            <path d="M208 89C231 79 263 92 274 141"/>
+            <path d="M226 94C247 86 270 104 278 141"/>
+            <path d="M245 98C260 101 278 117 283 141"/>
+          </g>
+          <g class="ppg-white-rays">
+            <path class="ppg-flow ppg-incoming" d="M207 144C197 121 191 104 203 88" marker-end="url(#ppg-in-arrow)"/>
+            <path class="ppg-flow ppg-incoming ppg-ray-middle" d="M215 144C207 121 213 106 225 94" marker-end="url(#ppg-in-arrow)"/>
+            <path class="ppg-flow ppg-incoming ppg-ray-outer" d="M223 144C225 122 237 108 246 98" marker-end="url(#ppg-in-arrow)"/>
+            <path class="ppg-flow ppg-returning" d="M208 89C231 79 263 92 274 141" marker-end="url(#ppg-return-arrow)"/>
+            <path class="ppg-flow ppg-returning ppg-ray-middle" d="M226 94C247 86 270 104 278 141" marker-end="url(#ppg-return-arrow)"/>
+            <path class="ppg-flow ppg-returning ppg-ray-outer" d="M245 98C260 101 278 117 283 141" marker-end="url(#ppg-return-arrow)"/>
+          </g>
+          <path class="ppg-sensor-base" d="M181 188H329M213 166V188"/>
+          <rect class="ppg-source-package" x="195" y="143" width="35" height="23" rx="5"/>
+          <rect class="ppg-white-window" x="201" y="142" width="26" height="7" rx="3"/>
+          <rect class="ppg-spectral-chip" x="250" y="142" width="70" height="48" rx="6"/>
+          <rect class="ppg-white-window" x="264" y="141" width="31" height="7" rx="2.5"/>
+          <path class="ppg-filter-feed" d="M279 148V151M279 150 263 155M279 150 277 155M279 150 291 155M279 150 305 155"/>
+          <g class="ppg-spectral-filters">
+            <rect x="258" y="156" width="10" height="11" rx="2" fill="#a699e2"/><rect x="272" y="156" width="10" height="11" rx="2" fill="#78a5ef"/>
+            <rect x="286" y="156" width="10" height="11" rx="2" fill="#69cedb"/><rect x="300" y="156" width="10" height="11" rx="2" fill="#82cfa8"/>
+            <rect x="258" y="171" width="10" height="11" rx="2" fill="#c9d990"/><rect x="272" y="171" width="10" height="11" rx="2" fill="#e3c18b"/>
+            <rect x="286" y="171" width="10" height="11" rx="2" fill="#e9a19a"/><rect x="300" y="171" width="10" height="11" rx="2" fill="#c29bbd"/>
+          </g>
+          <path class="ppg-channel-readout" d="M263 183V186M277 183V186M291 183V186M305 183V186"/>
+          <path class="ppg-label-leader" d="M213 169V194L176 204M285 191V203"/>
+          <text x="176" y="222" text-anchor="middle" class="ppg-source-text" data-i18n="emitterLabel">Источник</text>
+          <text x="285" y="222" text-anchor="middle" class="ppg-detector-text" data-i18n="detectorLabel">Детектор</text>
+          <text x="285" y="244" text-anchor="middle" class="ppg-channels-label" data-i18n="spectralChannels">Спектральные каналы</text>
         </svg>
-        <span class="optical-description" data-i18n="opticalDescription">Источник и детектор рядом. Свет рассеивается в тканях и возвращается к детектору.</span><small data-i18n="anatomyNote">Анатомическая иллюстрация, не данные пациента.</small></div>
+        <span class="optical-description" data-i18n="opticalDescription">Источник и детектор рядом. Свет рассеивается в тканях и возвращается к детектору. Его фильтры выделяют спектральные каналы.</span><small data-i18n="anatomyNote">Анатомическая иллюстрация, не данные пациента.</small></div>
       <aside class="software-overlay" aria-labelledby="monitor-title">
         <div class="monitor-topbar"><span class="monitor-brand">PPG Estimator</span><span class="demo-badge" data-i18n="demoBadge">Демо</span></div>
         <div class="monitor-heading"><h2 id="monitor-title" data-i18n="monitorTitle">От сигнала к оценке</h2><p id="monitor-phase">Палец приближается</p></div>
@@ -199,6 +228,6 @@
   <footer class="site-footer"><div class="footer-top"><div class="brand-group"><a class="brand" href="#" aria-label="Perolab Multiwavelength-PPG"><img src="./perolab-mark.svg" width="38" height="38" alt=""><span class="brand-name">Perolab<span class="brand-dot">.</span><small>Multiwavelength-PPG</small></span></a><span class="brand-divider" aria-hidden="true"></span><img class="itmo-mark" src="./itmo-mark.svg" width="76" height="22" alt="ITMO" aria-label="Университет ИТМО" data-i18n-aria="itmoLabel"></div><a href="#main" data-i18n="backToTop">Наверх</a></div><div class="footer-bottom"><p data-i18n="researchNote">Исследовательский прототип. Не предназначен для постановки диагноза или принятия медицинских решений. Оценки SpO₂ и HbA1c не прошли референсную валидацию.</p><span>© <span id="year">2026</span> Perolab</span></div></footer>
   <dialog id="feedback-dialog" aria-labelledby="feedback-title"><button class="dialog-close" type="button" aria-label="Закрыть" data-i18n-aria="close">×</button><form id="feedback-form"><p class="eyebrow" data-i18n="feedbackEyebrow">Ваша точка зрения важна</p><h2 id="feedback-title" data-i18n="feedbackTitle">Давайте обсудим.</h2><p class="form-intro" data-i18n="feedbackIntro">Можно задать вопрос, предложить сценарий использования или рассказать, что стоит проверить.</p><label for="feedback-name" data-i18n="nameLabel">Как к вам обращаться (необязательно)</label><input id="feedback-name" name="name" autocomplete="name" maxlength="120"><label for="feedback-message" data-i18n="messageLabel">Ваш вопрос или отзыв</label><textarea id="feedback-message" name="message" rows="4" required maxlength="4000"></textarea><p class="form-note" data-i18n="emailNote">Откроется ваша почтовая программа с черновиком письма на a.denisova@metalab.ifmo.ru. Сайт не сохраняет введённый текст.</p><div class="form-actions"><button class="button button-primary" type="submit" data-i18n="openEmail">Открыть письмо</button><button class="copy-button" type="button" id="copy-feedback" data-i18n="copyText">Скопировать текст</button></div><p id="form-status" role="status"></p></form></dialog>
   <noscript><p class="noscript-message">Для 3D-модели и переключения языка включите JavaScript. Вы можете написать нам: <a href="mailto:a.denisova@metalab.ifmo.ru">a.denisova@metalab.ifmo.ru</a>.</p></noscript>
-  <script type="module" src="./main.js?v=0f8b0db736ac"></script>
+  <script type="module" src="./main.js?v=75f5d59665e8"></script>
 </body>
 </html>
