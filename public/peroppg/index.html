@@ -11,7 +11,7 @@
   <meta property="og:description" content="Исследуем возможности пульсовой волны. Приглашаем врачей к диалогу.">
   <meta property="og:image" content="https://ronn.cc/peroppg/social.svg">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./main.css?v=573f42732549">
+  <link rel="stylesheet" href="./main.css?v=983c2f16098b">
   <title>Perolab Multiwavelength-PPG · Новый подход к неинвазивному мониторингу здоровья.</title>
 </head>
 <body>
@@ -37,22 +37,7 @@
         <span class="device-loading" role="status" data-i18n="deviceLoading">Загружаем 3D-анимацию…</span>
         <div class="optical-labels" aria-hidden="true"><svg class="optical-leaders"><line class="source-leader"/><line class="detector-leader"/><circle class="source-point" r="2.5"/><circle class="detector-point" r="2.5"/></svg><span class="optical-part source-part" data-i18n="emitterLabel">Источник</span><span class="optical-part detector-part" data-i18n="detectorLabel">Детектор</span></div>
       </div>
-      <aside class="software-overlay" aria-labelledby="monitor-title">
-        <div class="monitor-topbar"><span class="monitor-brand">PPG Estimator</span><span class="demo-badge" data-i18n="demoBadge">Демо</span></div>
-        <div class="monitor-heading"><h2 id="monitor-title" data-i18n="monitorTitle">От сигнала к оценке</h2><p id="monitor-phase">Палец приближается</p></div>
-        <canvas id="monitor-wave" aria-hidden="true"></canvas>
-        <div class="calculation-flow"><span id="calc-optics" data-i18n="calcOptics">Каналы</span><i></i><span id="calc-acdc" data-i18n="calcProcessing">Обработка</span><i></i><span id="calc-features" data-i18n="calcFeatures">Признаки</span></div>
-        <div class="monitor-metrics">
-          <div><span class="metric-label" data-i18n="monitorPulse">Пульс</span><strong><span id="demo-pulse">···</span> <small data-i18n="pulseUnit">уд/мин</small></strong><span class="metric-note" data-i18n="estimateTag">Оценка</span></div>
-          <div><span class="metric-label">SpO₂</span><strong><span id="demo-spo2">···</span> <small>%</small></strong><span class="metric-note" data-i18n="experimentalTag">Экспериментально</span></div>
-          <div><span class="metric-label">HbA1c</span><strong><span id="demo-hba1c">···</span> <small>%</small></strong><span class="metric-note" data-i18n="experimentalTag">Экспериментально</span></div>
-          <div><span class="metric-label" data-i18n="monitorBreathing">Дыхание</span><strong><span id="demo-breathing">···</span> <small data-i18n="breathingUnit">дых/мин</small></strong><span class="metric-note" data-i18n="estimateTag">Оценка</span></div>
-        </div>
-        <div class="monitor-bp"><span data-i18n="bpTitle">Артериальное давление</span><span class="planned-badge" data-i18n="planned">Планируется</span></div>
-        <div class="monitor-progress" role="progressbar" aria-label="Ход демонстрации расчёта" data-i18n-aria="demoProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-        <div class="monitor-footer"><p data-i18n="monitorNote">Пример интерфейса.<br>Условные значения.</p><button id="demo-replay" type="button" data-i18n="replay">Повторить</button></div>
-      </aside>
-      <div class="device-caption"><span class="light-icon" aria-hidden="true"></span><div><span data-i18n="lightTitle">Оптический сигнал. Анализ данных.</span><small data-i18n="lightDescription">Анатомическая схема и принцип отражательной PPG</small><div class="anatomy-legend"><span><i class="artery-key"></i><span data-i18n="arteryKey">Артерии</span></span><span><i class="vein-key"></i><span data-i18n="veinKey">Вены</span></span><span class="optical-key"><i></i><span data-i18n="opticalKey">Свет</span></span></div></div></div>
+      <div class="hero-insights">
       <div class="optical-caption" data-active="false"><strong data-i18n="opticalTitle">Отражательная PPG</strong>
         <svg class="ppg-detail" viewBox="0 0 320 152" role="img" aria-label="Увеличенная схема: источник и детектор находятся с одной стороны пальца. Свет рассеивается внутри тканей и возвращается к детектору." data-i18n-aria="opticalDetailLabel">
           <defs><linearGradient id="ppg-tissue" x2="0" y2="1"><stop stop-color="#244c43" stop-opacity=".8"/><stop offset="1" stop-color="#17352e" stop-opacity=".35"/></linearGradient><marker id="ppg-in-arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="m0 0 5 3-5 3Z" fill="#ffd28b"/></marker><marker id="ppg-return-arrow" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto"><path d="m0 0 5 3-5 3Z" fill="#89dfee"/></marker></defs>
@@ -68,7 +53,29 @@
           <text x="87" y="145" text-anchor="middle" class="ppg-source-text" data-i18n="emitterLabel">Источник</text><text x="232" y="145" text-anchor="middle" class="ppg-detector-text" data-i18n="detectorLabel">Детектор</text>
         </svg>
         <span class="optical-description" data-i18n="opticalDescription">Источник и детектор рядом. Свет рассеивается в тканях и возвращается к детектору.</span><small data-i18n="anatomyNote">Анатомическая иллюстрация, не данные пациента.</small></div>
+      <aside class="software-overlay" aria-labelledby="monitor-title">
+        <div class="monitor-topbar"><span class="monitor-brand">PPG Estimator</span><span class="demo-badge" data-i18n="demoBadge">Демо</span></div>
+        <div class="monitor-heading"><h2 id="monitor-title" data-i18n="monitorTitle">От сигнала к оценке</h2><p id="monitor-phase">Палец приближается</p></div>
+        <canvas id="monitor-wave" aria-hidden="true"></canvas>
+        <div class="calculation-flow"><span id="calc-optics" data-i18n="calcOptics">Каналы</span><i></i><span id="calc-acdc" data-i18n="calcProcessing">Обработка</span><i></i><span id="calc-features" data-i18n="calcFeatures">Признаки</span></div>
+        <div class="monitor-metrics">
+          <div><span class="metric-label" data-i18n="monitorPulse">Пульс</span><strong><span id="demo-pulse">···</span> <small data-i18n="pulseUnit">уд/мин</small></strong><span class="metric-note" data-i18n="estimateTag">Оценка</span></div>
+          <div><span class="metric-label">SpO₂</span><strong><span id="demo-spo2">···</span> <small>%</small></strong><span class="metric-note" data-i18n="experimentalTag">Экспериментально</span></div>
+          <div><span class="metric-label">HbA1c</span><strong><span id="demo-hba1c">···</span> <small>%</small></strong><span class="metric-note" data-i18n="experimentalTag">Экспериментально</span></div>
+          <div><span class="metric-label" data-i18n="monitorBreathing">Дыхание</span><strong><span id="demo-breathing">···</span> <small data-i18n="breathingUnit">дых/мин</small></strong><span class="metric-note" data-i18n="estimateTag">Оценка</span></div>
+        </div>
+        <div class="monitor-bp"><span data-i18n="bpTitle">Артериальное давление</span><span class="planned-badge" data-i18n="planned">Планируется</span></div>
+        <div class="monitor-progress" role="progressbar" aria-label="Ход демонстрации расчёта" data-i18n-aria="demoProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <div class="monitor-footer"><p data-i18n="monitorNote">Пример интерфейса.<br>Условные значения.</p><button id="demo-replay" type="button" data-i18n="replay">Повторить</button></div>
+      </aside>
+      </div>
+      <div class="device-caption"><span class="light-icon" aria-hidden="true"></span><div><span data-i18n="lightTitle">Оптический сигнал. Анализ данных.</span><small data-i18n="lightDescription">Анатомическая схема и принцип отражательной PPG</small><div class="anatomy-legend"><span><i class="artery-key"></i><span data-i18n="arteryKey">Артерии</span></span><span><i class="vein-key"></i><span data-i18n="veinKey">Вены</span></span><span class="optical-key"><i></i><span data-i18n="opticalKey">Свет</span></span></div></div></div>
       <div class="device-controls"><span data-i18n="dragHint">Потяни, чтобы рассмотреть</span><button id="motion-toggle" type="button" aria-pressed="true" aria-label="Приостановить анимацию" data-i18n-aria="pauseMotion"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 5v10M13 5v10"/><path class="play-icon" d="m7 5 7 5-7 5Z"/></svg></button></div>
+      <div class="insertion-control" aria-disabled="true">
+        <div class="insertion-heading"><label for="insertion-slider" data-i18n="insertionLabel">Сдвинь ползунок, чтобы ввести палец</label><output id="insertion-value" for="insertion-slider">0%</output></div>
+        <input id="insertion-slider" type="range" min="0" max="100" step="1" value="0" disabled aria-label="Положение пальца" data-i18n-aria="insertionAria">
+        <p data-i18n="insertionHint">Введи до конца, чтобы запустить демо</p>
+      </div>
       <div class="hero-bottom"><span data-i18n="heroBottom">Многоволновая фотоплетизмография</span><div class="spectrum-line" aria-hidden="true"></div><span class="hero-prototype" data-i18n="prototype">Прототип PEROLAB</span></div>
     </section>
 
@@ -154,6 +161,6 @@
   <footer class="site-footer"><div class="footer-top"><div class="brand-group"><a class="brand" href="#" aria-label="Perolab Multiwavelength-PPG"><img src="./perolab-mark.svg" width="38" height="38" alt=""><span class="brand-name">Perolab<span class="brand-dot">.</span><small>Multiwavelength-PPG</small></span></a><span class="brand-divider" aria-hidden="true"></span><img class="itmo-mark" src="./itmo-mark.svg" width="76" height="22" alt="ITMO" aria-label="Университет ИТМО" data-i18n-aria="itmoLabel"></div><span data-i18n="footerTagline">Изучаем сигнал. Ищем смысл.</span><a href="#main" data-i18n="backToTop">Наверх</a></div><div class="footer-bottom"><p data-i18n="researchNote">Исследовательский прототип. Не предназначен для постановки диагноза или принятия медицинских решений. Оценки SpO₂ и HbA1c не прошли референсную валидацию.</p><span>© <span id="year">2026</span> Perolab</span></div></footer>
   <dialog id="feedback-dialog" aria-labelledby="feedback-title"><button class="dialog-close" type="button" aria-label="Закрыть" data-i18n-aria="close">×</button><form id="feedback-form"><p class="eyebrow" data-i18n="feedbackEyebrow">Ваша точка зрения важна</p><h2 id="feedback-title" data-i18n="feedbackTitle">Давайте обсудим.</h2><p class="form-intro" data-i18n="feedbackIntro">Можно задать вопрос, предложить сценарий использования или рассказать, что стоит проверить.</p><label for="feedback-name" data-i18n="nameLabel">Как к вам обращаться (необязательно)</label><input id="feedback-name" name="name" autocomplete="name" maxlength="120"><label for="feedback-message" data-i18n="messageLabel">Ваш вопрос или отзыв</label><textarea id="feedback-message" name="message" rows="4" required maxlength="4000"></textarea><p class="form-note" data-i18n="emailNote">Откроется ваша почтовая программа с черновиком письма на a.denisova@metalab.ifmo.ru. Сайт не сохраняет введённый текст.</p><div class="form-actions"><button class="button button-primary" type="submit" data-i18n="openEmail">Открыть письмо</button><button class="copy-button" type="button" id="copy-feedback" data-i18n="copyText">Скопировать текст</button></div><p id="form-status" role="status"></p></form></dialog>
   <noscript><p class="noscript-message">Для 3D-модели и переключения языка включите JavaScript. Вы можете написать нам: <a href="mailto:a.denisova@metalab.ifmo.ru">a.denisova@metalab.ifmo.ru</a>.</p></noscript>
-  <script type="module" src="./main.js?v=62cc610e21fc"></script>
+  <script type="module" src="./main.js?v=2ab163943bf9"></script>
 </body>
 </html>
