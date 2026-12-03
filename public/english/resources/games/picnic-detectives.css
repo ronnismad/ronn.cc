@@ -1,0 +1,54 @@
+.picnic-hunt {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.6rem;
+  margin-block:.7rem 1rem;
+}
+.picnic-brief { min-width:0; }
+.picnic-place { color:var(--accent); font-size:.9rem; font-weight:650; margin:0 0 .3rem; }
+.picnic-hunt .picnic-clue { margin:0; scroll-margin-block-start:6.5rem; }
+.picnic-hint { color:var(--copy); font-size:.94rem; margin:.5rem 0 0; }
+.picnic-hint:empty { display:none; }
+.picnic-board {
+  position:relative; isolation:isolate; width:100%; max-width:32rem; aspect-ratio:1; justify-self:center;
+  overflow:hidden; border-radius:14px; background:var(--paper);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,var(--paper)),0 5px 14px #0002;
+}
+.picnic-board img { display:block; width:100%; height:100%; }
+.game-frame .picnic-board .picnic-spot {
+  position:absolute; transform:translate(-50%,-50%); min-width:44px; min-height:44px;
+  cursor:pointer; touch-action:manipulation; border-radius:40%; padding:0; margin:0;
+  border:3px solid transparent; background:transparent; box-shadow:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.game-frame .picnic-board .picnic-spot:focus-visible {
+  outline:3px solid #152f42; border-color:#fff9db; outline-offset:0; z-index:1;
+}
+@media (hover:hover) {
+  .game-frame .picnic-board .picnic-spot:enabled:hover { border-color:#fff4c3; box-shadow:0 0 0 2px #254b36aa; }
+}
+.game-frame .picnic-board .picnic-spot:disabled { opacity:1; cursor:default; }
+.game-frame .picnic-board .picnic-found { border-color:#fffbe4; box-shadow:0 0 0 3px #175735; }
+.game-frame .picnic-board .picnic-missed { border:3px dashed #fff5ce; box-shadow:0 0 0 2px #783923; }
+.picnic-spot.picnic-found::after,.picnic-spot.picnic-missed::after {
+  position:absolute; right:0; top:0; transform:translate(28%,-28%); display:grid; place-items:center;
+  width:1.45rem; height:1.45rem; border:2px solid #fff8dd; border-radius:50%;
+  background:#175735; color:white; content:'✓'; font:700 .95rem/1 system-ui,sans-serif;
+}
+.picnic-spot.picnic-missed::after { content:'×'; background:#783923; }
+.picnic-alternative { min-width:0; }
+.picnic-alternative summary { cursor:pointer; width:fit-content; padding:.75rem .2rem; min-height:44px; color:var(--accent); font-weight:650; }
+.picnic-alternative summary:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
+.picnic-alternative p { margin:0 0 .65rem; color:var(--copy); font-size:1rem; line-height:1.55; }
+.picnic-list { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr)); }
+.game-frame .picnic-list button { min-height:46px; text-align:start; }
+.game-frame .picnic-list .picnic-found { border:2px solid var(--accent); }
+.game-frame .picnic-list .picnic-missed { border-style:dashed; }
+@media (min-width:760px) {
+  .picnic-hunt { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); grid-template-rows:auto 1fr; column-gap:clamp(1rem,3vw,2rem); }
+  .picnic-brief,.picnic-alternative { grid-column:1; align-self:start; }
+  .picnic-board { grid-column:2; grid-row:1/3; align-self:start; }
+}
+@media (max-height:500px) and (min-width:600px) and (orientation:landscape) {
+  .picnic-hunt { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:1rem; }
+  .picnic-board { grid-column:2; grid-row:1/3; max-width:17rem; align-self:start; }
+  .picnic-brief,.picnic-alternative { grid-column:1; align-self:start; }
+}

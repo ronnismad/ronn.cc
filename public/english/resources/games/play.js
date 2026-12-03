@@ -13,12 +13,30 @@ const games = {
   'message-desk': {
     title: 'Message Desk', category: 'Adults · Everyday English', style: 'desk', items: messageDesk,
     directions: 'Read each chat or email, then choose the reply that fits your goal.'
+  },
+  'picnic-detectives': {
+    title: 'Picnic Detectives', category: 'Kids · Find and point', style: 'picnic-detectives',
+    directions: 'Read the clue. Tap what you find.',
+    speaking: 'Look around your room. Tell someone where one thing is.',
+    load: () => import('./picnic-detectives.js?v=1')
+  },
+  'last-stop': {
+    title: 'Last Stop', category: 'Adults · Listening', style: 'last-stop',
+    directions: 'Listen to the station announcement. Decide what to do next.',
+    speaking: 'Imagine a friend missed the announcement. Tell them what changed and what to do.',
+    load: () => import('./last-stop.js?v=1')
+  },
+  'follow-up': {
+    title: 'The Follow-up', category: 'Adults · Asking questions', style: 'follow-up',
+    directions: 'Interview a guest. Build a question to find the missing detail.',
+    speaking: 'Think of some news a friend shared. Ask a question about one detail you want to know.',
+    load: () => import('./follow-up.js?v=1')
   }
 };
 
 const gameId = new URLSearchParams(location.search).get('game');
 const game = Object.hasOwn(games, gameId) ? games[gameId] : null;
-const roundText = gameId === 'message-desk'
+const roundText = ['message-desk', 'last-stop', 'follow-up'].includes(gameId)
   ? { review: 'Review question', results: 'See results', done: 'Round complete', reviewed: 'Review complete',
       score: 'Correct on the first try this round.', retry: 'Retry missed questions', replay: 'Play five new questions', back: 'Choose another game' }
   : { review: 'Try again', results: 'See my score', done: 'All done!', reviewed: 'All done!',
@@ -294,6 +312,27 @@ function showConversation(item, moveFocus) {
 function showQuestion(moveFocus) {
   const item = round[roundIndex];
   panel.replaceChildren(progress());
+  if (game.render) {
+    let answered = false;
+    game.render(item, {
+      panel, node, english: inEnglish, button, shuffle: shuffled, moveFocus,
+      complete({ correct, model, tip, contextId }) {
+        if (answered) return;
+        answered = true;
+        const feedback = node('div', '', 'game-feedback');
+        const verdict = node('strong', correct ? 'That’s right!' : 'Here’s the answer');
+        verdict.id = 'verdict';
+        const phrase = inEnglish(node('p', model, 'correct-phrase'));
+        phrase.id = 'model-phrase';
+        const explanation = node('p', tip);
+        explanation.id = 'answer-tip';
+        feedback.append(verdict, phrase, explanation);
+        const descriptions = contextId ? [contextId, phrase.id, explanation.id] : [phrase.id, explanation.id];
+        finishQuestion(item, correct, feedback, descriptions);
+      }
+    });
+    return;
+  }
   if (gameId === 'message-desk') {
     showConversation(item, moveFocus);
     return;
@@ -355,11 +394,22 @@ function showResults() {
   const back = node('a', roundText.back, 'game-secondary');
   back.href = '/english/resources/#games';
   actions.append(back);
-  panel.replaceChildren(heading, score, explanation, actions);
+  panel.replaceChildren(heading, score, explanation);
+  if (game.speaking) {
+    const practice = node('aside', '', 'game-transfer');
+    practice.append(node('strong', 'Try it aloud'), node('p', game.speaking));
+    panel.append(practice);
+  }
+  panel.append(actions);
   heading.focus();
 }
 
-if (game) {
+async function startGame() {
+  if (game.load) {
+    const module = await game.load();
+    game.items = module.items;
+    game.render = module.render;
+  }
   document.querySelector('#game-fallback').hidden = true;
   const frame = document.querySelector('#game');
   frame.dataset.style = game.style;
@@ -369,3 +419,10 @@ if (game) {
   frame.hidden = false;
   newRound(false, false);
 }
+
+if (game) startGame().catch(() => {
+  document.querySelector('#game').hidden = true;
+  const fallback = document.querySelector('#game-fallback');
+  fallback.querySelector('p').textContent = 'This game could not load. Refresh the page to try again.';
+  fallback.hidden = false;
+});

@@ -108,3 +108,20 @@ html[data-theme="light"] [data-style="desk"] { --accent:#326478; }
   .practice-card { column-gap:.65rem; }
   .game-links .ewr-brand { --ewr-width:5.6rem; }
 }
+[data-style="picnic-detectives"] { --accent:#c2d78d; }
+[data-style="last-stop"] { --accent:#efc383; }
+[data-style="follow-up"] { --accent:#e0afc7; }
+html[data-theme="light"] [data-style="picnic-detectives"] { --accent:#48622d; }
+html[data-theme="light"] [data-style="last-stop"] { --accent:#79511e; }
+html[data-theme="light"] [data-style="follow-up"] { --accent:#7b455e; }
+.practice-card.practice-cover { display:flex; flex-direction:column; padding:0; overflow:hidden; }
+.practice-cover-art { display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover; border-bottom:1px solid var(--hairline); }
+.practice-cover[data-style="picnic-detectives"] .practice-cover-art { object-position:center 60%; }
+.practice-cover-copy { padding:clamp(1rem,2.1vw,1.55rem); }
+.game-transfer { margin-top:1.2rem; padding:.75rem 1rem; border-inline-start:3px solid var(--accent); background:color-mix(in srgb,var(--accent) 7%,var(--paper)); }
+.game-transfer p { margin:.2rem 0 0; color:var(--copy); line-height:1.5; }
+@media (max-width:720px) {
+  .practice-card.practice-cover { display:grid; grid-template-columns:clamp(5rem,24vw,10.5rem) minmax(0,1fr); gap:0; }
+  .practice-cover-art { height:100%; width:100%; aspect-ratio:auto; border-bottom:0; border-inline-end:1px solid var(--hairline); }
+  .practice-cover-copy { padding:.9rem; }
+}
