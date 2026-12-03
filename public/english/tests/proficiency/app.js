@@ -27,11 +27,11 @@ let theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark
 let activeAssessment = null;
 
 function aiChoice(checked = false) {
-  return `<div class="ai-choice"><label for="ai-consent"><input id="ai-consent" type="checkbox" ${checked ? 'checked' : ''} aria-describedby="ai-privacy"> Include AI writing feedback when I finish</label><p id="ai-privacy" class="small">${aiPrivacy()}</p></div>`;
+  return `<div class="ai-choice"><label for="ai-consent"><input id="ai-consent" type="checkbox" ${checked ? 'checked' : ''} aria-describedby="ai-privacy"> AI feedback on my writing</label>${aiPrivacy()}</div>`;
 }
 
 function aiPrivacy() {
-  return 'Your writing answers will be sent to Cloudflare Workers AI. Your certificate name stays on this device. Use invented personal details in your answers. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">How Cloudflare uses data</a> · <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE" target="_blank" rel="noopener">Built with Llama</a>';
+  return '<p id="ai-privacy" class="small">Cloudflare Workers AI receives your writing. Your certificate name stays on this device.</p><details class="privacy-links"><summary>About the AI review</summary><p class="small">Use invented personal details in your answers. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">How Cloudflare uses data</a> · <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE" target="_blank" rel="noopener">Built with Llama</a></p></details>';
 }
 
 function read() {
@@ -82,10 +82,10 @@ dialog.addEventListener('close', () => {
 function intro() {
   const resume = screen === 'ready';
   const parts = test.sections.map(s => '<div class="card skill-card"><strong>'+escape(s.title)+'</strong><span class="small">'+s.minutes+' min</span></div>').join('');
-  const sampledSkills = mode === '60' ? 'Reading and Listening each receive a separate CEFR estimate.' : 'Reading receives a CEFR estimate from A1 to B2.';
+  const sampledSkills = mode === '60' ? 'Get CEFR estimates for reading and listening.' : 'Get a CEFR reading estimate from A1 to B2.';
   main.innerHTML = `<div class="stack"><section class="hero"><div class="hero-copy"><p class="eyebrow">English proficiency · Free practice</p>
     <h1>${mode==='60'?'Extended':'Mini'} <i>proficiency test</i></h1>
-    <p class="lead">${escape(sampledSkills)} Get feedback on your writing and a named practice certificate. The optional AI review can estimate writing up to ${escape(writing.ceiling)} on this test.</p>
+    <p class="lead">${escape(sampledSkills)} Optional AI feedback adds a writing estimate up to ${escape(writing.ceiling)} to your practice certificate.</p>
     ${resume?'<p><strong>Saved attempt</strong> · <span id="ready-clock"></span> remaining</p>':''}
     ${aiChoice(resume && attempt.aiConsent)}
     <button class="primary" data-go="${resume?'resume':'start'}">${resume?'Resume test':'Start the '+mode+'-minute test'}</button></div>
@@ -201,7 +201,7 @@ function writingFeedback() {
     if (delayed) help += ' Try again after '+new Date(state.after).toLocaleString(undefined,{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'})+'.';
     return '<p>'+escape(help)+' Your responses are saved.</p>'+(state.reason === 'invalid' ? '' : '<div><button data-go="retry-assessment" '+(delayed?'disabled':'')+'>Retry writing review</button></div>');
   }
-  return '<p>For a writing estimate and a suggestion to practise, send your answers for an AI review.</p><p class="small">'+aiPrivacy()+'</p><div><button data-go="assess">Send my writing for AI feedback</button></div>';
+  return '<p>For a writing estimate and a suggestion to practise, send your answers for an AI review.</p>'+aiPrivacy()+'<div><button data-go="assess">Send my writing for AI feedback</button></div>';
 }
 
 function updateWritingResult() {

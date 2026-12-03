@@ -377,3 +377,31 @@
   .test-head .wrap { padding-block: 7px; }
   .test-head .row { flex-wrap: wrap; }
 }
+
+.test-context { margin-top: 12px; }
+.test-context + .test-body { padding-top: 12px; }
+.test-head .test-label, .test-head .test-actions { flex-wrap: nowrap; }
+@media (max-width: 850px), (pointer: coarse) {
+  .brand, .site-footer a, .access-form + p a, .results a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .single-practice summary, .format-note summary, .results summary {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  .choices label { min-height: 44px; }
+  .q-button { min-height: 44px; min-width: 44px; }
+  .test-head .wrap { flex-wrap: wrap; gap: 4px 12px; padding-block: 6px; }
+}
+@media (max-width: 460px) {
+  .test-head .test-label { flex: 1 0 100%; justify-content: space-between; }
+  .test-head .timer { min-height: 30px; padding-block: 2px; }
+  .test-head .test-actions { flex: 1 1 100%; }
+  .test-actions .btn:not(.theme-toggle) { flex: 1; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .test-head { position: static; }
+  .split .pane { max-height: none; }
+}

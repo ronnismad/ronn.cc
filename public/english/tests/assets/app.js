@@ -288,7 +288,8 @@
     work().deadline = Date.now() + seconds * 1000;
     save();
     renderTest();
-    main.querySelector('h2')?.focus();
+    main.querySelector('h2')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   }
 
   function renderTest() {
@@ -298,9 +299,9 @@
     const status = `${tracks[attempt.track]} · ${levels[attempt.level]}${quick() ? ` · ${quick().label}` : ''}${attempt.skills.length > 1 ? ` · Section ${attempt.position + 1} of ${attempt.skills.length}` : ''}`;
     const editActive = listeningActive() || work().deadline || (current === 'speaking' && work().step > 0);
     main.innerHTML = `<div class="test-head"><div class="wrap">
-      <div><div class="test-name">${title(current)}</div><div class="small muted">${h(status)}</div></div>
-      <div class="row"><span class="timer" id="clock" role="timer" aria-label="Time remaining">${icon('clock')} <span>–:–</span></span>${themeButton()}${button('leave', 'Save and exit', 'ghost')} ${editActive ? button('submit', 'End section', 'primary') : ''}</div>
-    </div></div><div class="wrap test-body" id="test-body"></div>`;
+      <div class="row test-label"><div class="test-name">${title(current)}</div><span class="timer" id="clock" role="timer" aria-label="Time remaining">${icon('clock')} <span>–:–</span></span></div>
+      <div class="row test-actions">${themeButton()}${button('leave', 'Save and exit', 'ghost')} ${editActive ? button('submit', 'End section', 'primary') : ''}</div>
+    </div></div><p class="wrap test-context small muted">${h(status)}</p><div class="wrap test-body" id="test-body"></div>`;
     if (current === 'listening') renderListening();
     if (current === 'reading' || current === 'writing') {
       if (!work().deadline) renderReady(current);
