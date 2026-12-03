@@ -14,8 +14,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.58 var(--sans);
 .topline,.topline nav,.actions,.footer,.meta,.bar,.tabs,.stepbar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
 .topline,.footer,.bar,.stepbar{justify-content:space-between}
 .topline{min-height:4.3rem;flex-wrap:nowrap}
-.brand{display:flex;align-items:center;padding:.35rem .65rem;background:#292b28;border-radius:6px}
-.brand img{width:5rem;height:auto;display:block}
+.brand{display:inline-flex;align-items:center;min-height:44px;min-width:0;text-decoration:none}
+.brand img{display:block;width:clamp(8.25rem,20vw,12.25rem);max-width:100%;height:auto;filter:invert(1)}
+:root[data-theme="light"] .brand img{filter:none}
+@media(forced-colors:active){.brand img{background:#faf7ef;filter:none;forced-color-adjust:none}}
 a{color:var(--accent);text-underline-offset:.22em}
 button, input, textarea, select{font:inherit}
 button,.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:.5rem .95rem;background:var(--surface);color:var(--text);font-weight:570;cursor:pointer;text-decoration:none;text-align:center}
@@ -91,7 +93,7 @@ dialog{max-width:min(29rem,calc(100% - 2rem));padding:1.5rem;background:var(--su
 dialog form{display:grid;gap:1rem}
 dialog::backdrop{background:#13140fb3}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:46rem){.study-grid{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr)}.hero img{display:none}.shell{width:min(100% - 1.5rem,72rem)}.topline{min-height:3.6rem}.brand img{width:4.1rem}.question legend{font-size:1rem}}
+@media(max-width:46rem){.study-grid{grid-template-columns:1fr}.hero{grid-template-columns:minmax(0,1fr)}.hero img{display:none}.shell{width:min(100% - 1.5rem,72rem)}.topline{min-height:3.6rem}.question legend{font-size:1rem}}
 @media(max-width:54rem){
   .topline a,.bar a,.footer a{display:inline-flex;align-items:center;min-height:44px}
   .tabs{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
@@ -106,6 +108,8 @@ dialog::backdrop{background:#13140fb3}
   .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;box-shadow:0 4px 12px #0002}
 }
 @media(max-width:30rem){
+  .topline,.topline nav{gap:.45rem}
+  .topline button.theme{padding-inline:.55rem}
   main{padding-top:1rem}
   .hero-copy{padding:1rem;gap:.65rem}
   .hero-copy .primary,.actions>button{width:100%}

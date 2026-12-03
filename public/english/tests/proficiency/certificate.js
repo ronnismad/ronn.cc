@@ -9,18 +9,10 @@ const serif = '"PT Serif", Georgia, serif';
 
 async function loadBrand() {
   const image = new Image();
-  image.src = new URL('../assets/ronn-wordmark.png', import.meta.url).href;
+  image.src = '/english/images/english-with-ronn.png';
   try {
     await image.decode();
-    const mark = document.createElement('canvas');
-    mark.width = image.naturalWidth;
-    mark.height = image.naturalHeight;
-    const brush = mark.getContext('2d');
-    brush.drawImage(image, 0, 0);
-    brush.globalCompositeOperation = 'source-in';
-    brush.fillStyle = ink;
-    brush.fillRect(0, 0, mark.width, mark.height);
-    return mark;
+    return image;
   } catch { return null; }
 }
 
@@ -173,10 +165,13 @@ export async function downloadCertificate({name, testName, minutes, ended, score
   }
 
   const left = page.inset, right = page.width - left;
-  if (mark) ctx.drawImage(mark, left, 110, 165, 165 * mark.height / mark.width);
-  else text('Ronn', left, 149, 49, {family:serif});
+  if (mark) {
+    const width = 365, height = width * mark.naturalHeight / mark.naturalWidth;
+    ctx.drawImage(mark, left, 126 - height / 2, width, height);
+  } else {
+    text('English with Ronn', left, 146, 41, {family:serif});
+  }
   line(left, 182, right, '#a8aa92');
-  text('English with Ronn', left+190, 145, 28, {color:muted});
   text(new Date(ended).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}),
     right, 145, 27, {align:'right', color:muted});
   text('Certificate of practice', left-3, 350, 94, {family:serif, width:1135});

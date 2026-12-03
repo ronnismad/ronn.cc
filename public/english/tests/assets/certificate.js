@@ -57,14 +57,13 @@
     context.fillStyle = '#e8eff1';
     context.fillRect(0, 0, width, height);
     block(24, 24, 1552, 912, 26, '#ffffff');
-    block(100, 94, 64, 9, 4.5, accent);
     if (logo) {
-      const scale = Math.min(184 / logo.naturalWidth, 58 / logo.naturalHeight);
-      block(100, 130, 214, 72, 10, ink);
-      context.drawImage(logo, 115, 141, logo.naturalWidth * scale, logo.naturalHeight * scale);
+      const scale = Math.min(410 / logo.naturalWidth, 92 / logo.naturalHeight);
+      context.drawImage(logo, 100, 100, logo.naturalWidth * scale, logo.naturalHeight * scale);
     } else {
-      line('ronn.cc', 100, 182, { size: 46, weight: 700, color: accent });
+      line('English with Ronn', 100, 160, { size: 48, weight: 700 });
     }
+    line('ronn.cc/english', 101, 216, { size: 23, color: muted });
     context.textAlign = 'right';
     line('PRACTICE CERTIFICATE', 1500, 174, { size: 26, weight: 700, color: accent });
     context.textAlign = 'left';
@@ -87,7 +86,7 @@
     line('Independent practice · ronn.cc', 1500, 860, { size: 25, color: muted });
 
     canvas.setAttribute('aria-label', [
-      `IELTS Mock Test practice certificate for ${name}`, meta,
+      `English with Ronn IELTS Mock Test practice certificate for ${name}`, meta,
       ...scores.map(({ label, value, detail }) => `${label}: ${value}${detail ? ` (${detail})` : ''}`),
       date
     ].filter(Boolean).join('. '));
@@ -125,13 +124,15 @@
 
     if (logoURL) {
       const image = new Image();
+      download.disabled = true;
       const source = new URL(logoURL, document.baseURI);
       if (source.protocol.startsWith('http') && source.origin !== location.origin) image.crossOrigin = 'anonymous';
       image.addEventListener('load', () => {
-        if (!image.naturalWidth || !image.naturalHeight) return;
-        logo = image;
+        download.disabled = false;
+        if (image.naturalWidth && image.naturalHeight) logo = image;
         if (name && container.isConnected) draw();
       }, { once: true });
+      image.addEventListener('error', () => { download.disabled = false; }, { once: true });
       image.src = source.href;
     }
 

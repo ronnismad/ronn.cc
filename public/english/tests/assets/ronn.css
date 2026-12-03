@@ -16,21 +16,11 @@
   line-height: 1.2;
   text-decoration: none;
 }
-.brand-logo {
-  display: inline-flex;
-  min-width: 58px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 8px;
-  border-radius: 7px;
-  background: #172936;
-  color: #edf5f7;
-}
-.brand-logo img { display: block; width: auto; max-width: 86px; height: 27px; object-fit: contain; }
-.brand-logo span { display: none; }
-.brand-logo img[hidden] + span { display: block; }
-.brand-text { border-left: 1px solid var(--line); padding-left: 12px; }
+.brand-logo, .teaching-mark { display: block; object-fit: contain; flex: none; }
+.brand-logo { width: 169px; max-width: 100%; height: auto; }
+.brand-text { border-left: 1px solid var(--line); padding-left: 12px; color: var(--muted); font-size: .88rem; font-weight: 550; }
+.test-name, .section-brand { display: flex; align-items: center; gap: 9px; }
+.teaching-mark { width: 102px; height: auto; }
 .topbar > .wrap > .row { flex: none; flex-wrap: nowrap; }
 .english-link { color: var(--muted); font-size: .9rem; font-weight: 700; text-decoration: none; }
 .english-link:hover { color: var(--primary); text-decoration: underline; }
@@ -284,10 +274,9 @@
 @media (max-width: 520px) {
   .topbar > .wrap { min-height: 57px; gap: 8px; }
   .topbar > .wrap > .row { gap: 6px; }
-  .brand { gap: 6px; font-size: .94rem; }
-  .brand-logo { min-width: 42px; padding: 3px 4px; }
-  .brand-logo img { max-width: 62px; height: 23px; }
-  .brand-text { padding-left: 8px; }
+  .topbar .brand { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+  .brand-logo { width: 133px; }
+  .brand-text { border: 0; padding: 0; font-size: .75rem; }
   .english-link { font-size: .78rem; }
   .intro { padding-inline: 20px; }
   .intro::after { right: -36%; opacity: .7; }
@@ -335,7 +324,8 @@
   --shadow: 0 7px 24px #0000001c;
 }
 .topbar { background: var(--paper); }
-.brand-logo { background: #232321; }
+:root[data-theme='dark'] :is(.brand-logo, .teaching-mark) { filter: invert(1); }
+@media print { :root[data-theme] :is(.brand-logo, .teaching-mark) { filter: none; } }
 .english-link { display: inline-flex; min-height: 44px; align-items: center; }
 .dashboard { gap: clamp(16px, 2.5vw, 28px); }
 .intro { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); padding: 0; border-color: #4c4538; background: #262622; }

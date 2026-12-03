@@ -33,3 +33,10 @@
 .certificate-section .certificate-status:empty {
   display: none;
 }
+
+@media print {
+  .certificate-section { break-inside: avoid; }
+  .certificate-section .certificate-form, .certificate-section .certificate-status,
+  .certificate-preview button { display: none; }
+  .certificate-section canvas { width: 100%; max-width: none; border: 0; border-radius: 0; }
+}

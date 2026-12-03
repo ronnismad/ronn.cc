@@ -3,7 +3,8 @@
 
   const { escape: h, sections, quickModes, secondsFor, levels, tracks, title, formatTime, words, read, write, dataFor, objectiveCount, speakingSteps } = IELTS;
   const appName = "Ronn's IELTS Mock Test";
-  const logoURL = 'assets/ronn-wordmark.png';
+  const logoURL = '/english/images/english-with-ronn.png';
+  const teachingMark = `<img class="teaching-mark" src="${logoURL}" alt="English with Ronn" width="1886" height="366">`;
   const freeBank = window.IELTS_BANK;
   const main = document.querySelector('#main');
   document.querySelector('.skip').href = location.pathname + location.search + '#main';
@@ -115,7 +116,7 @@
       footer.hidden = true;
       return;
     }
-    header.innerHTML = `<div class="wrap"><a class="brand" data-action="home" href="/english/tests/ielts/" aria-label="${h(appName)} home"><span class="brand-logo"><img src="${logoURL}" alt="Ronn" width="798" height="212"><span aria-hidden="true">Ronn</span></span><span class="brand-text">IELTS practice</span></a><div class="row"><a class="english-link" href="/english/tests/#ielts">← All tests</a>${themeButton()}</div></div>`;
+    header.innerHTML = `<div class="wrap"><a class="brand" data-action="home" href="/english/tests/ielts/" aria-label="English with Ronn, IELTS practice home"><img class="brand-logo" src="${logoURL}" alt="English with Ronn" width="1886" height="366"><span class="brand-text">IELTS practice</span></a><div class="row"><a class="english-link" href="/english/tests/#ielts">← All tests</a>${themeButton()}</div></div>`;
     footer.hidden = false;
     footer.innerHTML = `<div class="wrap row spread"><span>Independent practice with original questions.</span><a href="https://www.ielts.org/take-a-test/test-types/ielts-academic-test/ielts-online" target="_blank" rel="noopener">Official IELTS Online format</a></div>`;
   }
@@ -299,7 +300,7 @@
     const status = `${tracks[attempt.track]} · ${levels[attempt.level]}${quick() ? ` · ${quick().label}` : ''}${attempt.skills.length > 1 ? ` · Section ${attempt.position + 1} of ${attempt.skills.length}` : ''}`;
     const editActive = listeningActive() || work().deadline || (current === 'speaking' && work().step > 0);
     main.innerHTML = `<div class="test-head"><div class="wrap">
-      <div class="row test-label"><div class="test-name">${title(current)}</div><span class="timer" id="clock" role="timer" aria-label="Time remaining">${icon('clock')} <span>–:–</span></span></div>
+      <div class="row test-label"><div class="test-name">${teachingMark}${title(current)}</div><span class="timer" id="clock" role="timer" aria-label="Time remaining">${icon('clock')} <span>–:–</span></span></div>
       <div class="row test-actions">${themeButton()}${button('leave', 'Save and exit', 'ghost')} ${editActive ? button('submit', 'End section', 'primary') : ''}</div>
     </div></div><p class="wrap test-context small muted">${h(status)}</p><div class="wrap test-body" id="test-body"></div>`;
     if (current === 'listening') renderListening();
@@ -958,7 +959,7 @@
   function renderSectionTransition() {
     setChrome(true);
     main.innerHTML = `<div class="wrap test-body"><section class="pane stack section-transition" aria-labelledby="next-section-title">
-      <p class="small muted">Section ${attempt.position + 1} of ${attempt.skills.length}</p>
+      <p class="section-brand small muted">${teachingMark} Section ${attempt.position + 1} of ${attempt.skills.length}</p>
       <h2 id="next-section-title">Next up: ${title(skill())}</h2>
       <p>Your answers are saved. The next section’s instructions will open in <strong id="section-countdown" role="timer" aria-label="Seconds until the next section">15</strong> seconds.</p>
       <div class="row">${button('next-section-now', 'Continue now', 'primary')}${button('leave', 'Save and exit', 'ghost')}</div>
@@ -1051,7 +1052,7 @@
   }
 
   function exportResults() {
-    const text = [appName, `${modeName()} · ${tracks[attempt.track]} · ${levels[attempt.level]}`, `Completed ${attempt.dates.completed}`, ''];
+    const text = [appName, 'English with Ronn · https://ronn.cc/english/', `${modeName()} · ${tracks[attempt.track]} · ${levels[attempt.level]}`, `Completed ${attempt.dates.completed}`, ''];
     for (const section of attempt.skills) {
       text.push(title(section));
       if (section === 'listening' || section === 'reading') {
@@ -1176,7 +1177,7 @@
   });
 
   document.addEventListener('error', event => {
-    if (event.target.matches?.('.brand-logo img')) event.target.hidden = true;
+    if (event.target.matches?.('.brand-logo, .teaching-mark')) event.target.hidden = true;
   }, true);
   window.addEventListener('pagehide', () => { saveListeningPosition(); save(); });
   window.setInterval(() => {

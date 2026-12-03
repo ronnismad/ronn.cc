@@ -1,0 +1,23 @@
+/* Preserve the supplied wordmark's proportions and give its fine strokes clear space. */
+.ewr-brand { --ewr-ink:invert(1); }
+html[data-theme="light"] .ewr-brand { --ewr-ink:none; }
+.ewr-brand img { display:block; width:var(--ewr-width,9rem); max-width:100%; height:auto; filter:var(--ewr-ink); }
+.ewr-brand--label {
+  --ewr-width:clamp(9.5rem,15vw,12rem);
+  grid-column:1/-1; display:flex; align-items:center; gap:1rem; min-width:0;
+}
+.ewr-brand--label::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,#ba965b91,transparent); }
+.ewr-brand--back { --ewr-width:clamp(8.5rem,14vw,10.5rem); gap:.6rem; }
+.ewr-brand--feature,.ewr-brand--footer { display:inline-flex; width:fit-content; max-width:100%; min-height:44px; align-items:center; }
+.ewr-brand--feature { --ewr-width:9.5rem; margin-bottom:.4rem; }
+.ewr-brand--footer { --ewr-width:7.75rem; align-self:center; }
+a.ewr-brand:focus-visible { outline:2px solid currentColor; outline-offset:3px; border-radius:3px; }
+@media (max-width:640px) {
+  .ewr-brand--footer { align-self:flex-start; }
+  .ewr-brand--label { --ewr-width:8.5rem; }
+}
+@media (max-height:420px) and (orientation:landscape) {
+  .ewr-brand--label { --ewr-width:7.2rem; }
+  .learning-pair:has(.ewr-brand--label) { row-gap:.4rem; }
+}
+@media print { .ewr-brand { --ewr-ink:none !important; } .ewr-brand--footer { display:none; } }

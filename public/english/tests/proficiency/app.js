@@ -1,5 +1,5 @@
 import { tests, scoreSkill, scoringNote, writingRubric, rubricCriteria } from './content.js';
-import { downloadCertificate } from './certificate.js';
+import { downloadCertificate } from './certificate.js?v=20261204-ewr';
 
 const mode = new URLSearchParams(location.search).get('test') === '60' ? '60' : '15';
 const test = tests[mode];
@@ -322,7 +322,7 @@ function results() {
   updateCertificateState();
 }
 function report(){
-  const text=[testName+' · '+mode+' minutes',attempt.name||'Learner',new Date(attempt.ended).toLocaleDateString('en-GB'),''];
+  const text=['English with Ronn',testName+' · '+mode+' minutes',attempt.name||'Learner',new Date(attempt.ended).toLocaleDateString('en-GB'),''];
   for(const row of scoreList())text.push(row.title+': '+row.value+' ('+row.detail+')');
   if(attempt.aiReview?.status==='done'){
     const review=attempt.aiReview;
