@@ -40,7 +40,7 @@ test('uses the published tasks and ceiling; returns grounded feedback for both t
     const writing = tests[submission.test].sections.at(-1);
     for (const task of writing.tasks) assert.ok(prompts[0].messages[0].content.includes(task.prompt));
     assert.deepEqual(JSON.parse(prompts[0].messages[1].content), submission.answers);
-    assert.equal(prompts[0].response_format.json_schema.properties.level.enum.at(-1), writing.ceiling);
+    assert.equal(prompts[0].response_format.json_schema.properties.level.enum[0], writing.ceiling);
     assert.match(reservations[0], /^https:\/\/internal\/reserve\?units=\d+$/);
     assert.match(result.headers.get('Cache-Control'), /no-store/);
   }
