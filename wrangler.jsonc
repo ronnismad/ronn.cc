@@ -6,6 +6,17 @@
   // Pins the Workers runtime behaviour to this date. Safe to leave as-is.
   "compatibility_date": "2026-08-30",
 
+  "ai": { "binding": "WRITING_AI" },
+  "ratelimits": [{
+    "name": "WRITING_RATE",
+    "namespace_id": "2601204",
+    "simple": { "limit": 8, "period": 60 }
+  }],
+  "durable_objects": {
+    "bindings": [{ "name": "WRITING_BUDGET", "class_name": "WritingBudget" }]
+  },
+  "migrations": [{ "tag": "writing-budget-v1", "new_sqlite_classes": ["WritingBudget"] }],
+
   "assets": {
     // Folder containing your site files, relative to this config.
     // Change to "./dist" later if you adopt a framework with a build step.

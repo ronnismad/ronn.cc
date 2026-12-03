@@ -121,7 +121,7 @@ const extendedListening = [
 
 const miniWriting = {
   id: 'writing', title: 'Writing', minutes: 7, ceiling: 'B1',
-  guidance: 'One short everyday message can show how you communicate a change of plan. This sample can support a teacher estimate up to B1. For a wider range of writing, try the longer test.',
+  guidance: 'One short everyday message can show how you communicate a change of plan. This sample can support a writing estimate up to B1. For a wider range of writing, try the longer test.',
   tasks: [{
     id: 'mini-message', title: 'A change of plan',
     prompt: 'You arranged to meet your friend Kim at the library on Saturday. You now have to help someone that afternoon. Write a message to Kim. Say what has changed, suggest another time and place, and explain why your new plan would work.',

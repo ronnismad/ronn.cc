@@ -24,6 +24,15 @@ let groupIndex = 0;
 let pending = null;
 let clockMinute = null;
 let theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+let activeAssessment = null;
+
+function aiChoice(checked = false) {
+  return `<div class="ai-choice"><label for="ai-consent"><input id="ai-consent" type="checkbox" ${checked ? 'checked' : ''} aria-describedby="ai-privacy"> Include AI writing feedback when I finish</label><p id="ai-privacy" class="small">${aiPrivacy()}</p></div>`;
+}
+
+function aiPrivacy() {
+  return 'Your writing answers will be sent to Cloudflare Workers AI. Your certificate name stays on this device. Use invented personal details in your answers. <a href="https://developers.cloudflare.com/workers-ai/platform/data-usage/" target="_blank" rel="noopener">How Cloudflare uses data</a> · <a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE" target="_blank" rel="noopener">Built with Llama</a>';
+}
 
 function read() {
   try {
@@ -76,8 +85,9 @@ function intro() {
   const sampledSkills = mode === '60' ? 'Reading and Listening each receive a separate CEFR estimate.' : 'Reading receives a CEFR estimate from A1 to B2.';
   main.innerHTML = `<div class="stack"><section class="hero"><div class="hero-copy"><p class="eyebrow">English proficiency · Free practice</p>
     <h1>${mode==='60'?'Extended':'Mini'} <i>proficiency test</i></h1>
-    <p class="lead">${escape(sampledSkills)} You’ll also write in English and can download a named practice certificate. A reviewer can assess your writing separately.</p>
+    <p class="lead">${escape(sampledSkills)} Get feedback on your writing and a named practice certificate. The optional AI review can estimate writing up to ${escape(writing.ceiling)} on this test.</p>
     ${resume?'<p><strong>Saved attempt</strong> · <span id="ready-clock"></span> remaining</p>':''}
+    ${aiChoice(resume && attempt.aiConsent)}
     <button class="primary" data-go="${resume?'resume':'start'}">${resume?'Resume test':'Start the '+mode+'-minute test'}</button></div>
     <img src="/english/images/varnavskii-classroom.webp" alt="" width="680" height="500"></section>
     <section class="stack"><h2>How to use your ${mode} minutes</h2><div class="grid">${parts}</div>
@@ -85,7 +95,10 @@ function intro() {
     <details><summary>What does my result mean?</summary><p>A CEFR level describes what someone can do in a language. The questions sample particular skills. Your results show the evidence for each one. This independent practice test does not provide an official CEFR qualification or a speaking level.</p><a href="${sourceURL}">Council of Europe CEFR levels</a></details></div>`;
 }
 function newAttempt() {
-  attempt = {v:1, started: Date.now(), deadline:Date.now()+test.minutes*60000, answers:{},samples:{},last:[0,0], name:'', reviewer:null, ended:0};
+  const aiConsent = byId('ai-consent')?.checked === true;
+  activeAssessment?.controller.abort();
+  activeAssessment = null;
+  attempt = {v:1, started: Date.now(), deadline:Date.now()+test.minutes*60000, answers:{},samples:{},last:[0,0], name:'', reviewer:null, aiConsent, ended:0};
   screen = 'work'; sectionIndex=0; groupIndex=0; clockMinute=null; save(); render(true);
 }
 function resume() {
@@ -118,7 +131,7 @@ function material(section) {
   if(section.id==='writing') return writing.tasks.map((task,i)=>`<article class="card stack"><h3>${escape(task.title)}</h3>
     <div class="passage">${para(task.prompt)}</div>${task.guide?'<div class="small">'+para(task.guide)+'</div>':''}
     <div class="field"><label for="response-${i}">Your response</label><textarea id="response-${i}" data-sample="${escape(task.id)}" spellcheck="false" autocomplete="off" aria-describedby="words-${i}">${escape(attempt.samples[task.id])}</textarea>
-    <span class="small" id="words-${i}">${wordCount(attempt.samples[task.id])} words</span></div></article>`).join('');
+    <span class="small" id="words-${i}">${wordCount(attempt.samples[task.id])} words</span></div></article>`).join('') + aiChoice(attempt.aiConsent);
   const group=section.groups[groupIndex];
   const offset=section.groups.slice(0,groupIndex).reduce((sum,g)=>sum+g.questions.length,0);
   return `<div class="study-grid"><article class="card stack"><h3>${escape(group.title)}</h3>${group.passage?'<div class="passage">'+para(group.passage)+'</div>':''}
@@ -147,16 +160,126 @@ function finish(reason) {
   if(dialog.open){pending=null;dialog.close('cancel');}
   attempt.ended=reason==='time'?attempt.deadline:Date.now();attempt.reason=reason;screen='results';save();
   render(true);
+  if (attempt.aiConsent && writingEligibility() === 'ready') assessWriting();
 }
 function finishPrompt(){
   const status=test.sections.map(s=>s.title+' · '+sectionProgress(s)).join('. ');
   ask('Finish this test?',status+'. Your answers will be submitted as they are.', 'Finish test',()=>finish('submit'));
 }
+
+function writingEligibility() {
+  const responses = writing.tasks.map(task => (attempt.samples[task.id] || '').trim());
+  if (responses.every(response => !response)) return 'empty';
+  if (responses.some(response => !response)) return 'incomplete';
+  if (responses.some(response => response.length > 6000) || responses.join('').length > 8000) return 'over-limit';
+  return 'ready';
+}
+
+function writingFeedback() {
+  const state = attempt.aiReview;
+  const eligible = writingEligibility();
+  if (eligible === 'empty') return '<p>There was no writing to review. On your next attempt, a few sentences of your own are enough to start.</p>';
+  if (eligible === 'incomplete') return '<p>A writing estimate for this test needs both the personal message and the recommendation. You can still review the answer you wrote and download it in your report.</p>';
+  if (eligible === 'over-limit') return '<p>This sample is longer than the AI can review here. Download the full response report to share your writing with a teacher.</p>';
+  if (state?.status === 'done') {
+    const level = state.level ? 'Estimated writing level · '+state.level : 'Insufficient evidence for a level';
+    return `<p class="ai-level">${escape(level)}</p><p>${escape(state.feedback)}</p>
+      ${state.evidence ? '<blockquote><span class="small">From your writing</span><p>“'+escape(state.evidence)+'”</p></blockquote>' : ''}
+      <div><h3>Try this next</h3><p>${escape(state.nextStep)}</p></div>
+      <p class="small">This is an AI practice estimate based on your submitted writing. The highest writing level this test can show is ${escape(writing.ceiling)}.</p>`;
+  }
+  if (activeAssessment?.started === attempt.started) {
+    return '<p>Your writing is being read. Your answers are saved, and your certificate will update when the feedback arrives.</p>';
+  }
+  if (state?.status === 'requested') {
+    return '<p>Your browser has not received the feedback yet. If you finished in another open tab, the result will appear here when it is ready.</p><div><button data-go="retry-assessment">Request feedback again</button></div>';
+  }
+  if (state?.status === 'error') {
+    const delayed = state.after > Date.now();
+    let help = state.reason === 'busy' ? 'The free AI service has reached a usage limit.' : 'The writing review is temporarily unavailable.';
+    if (state.reason === 'invalid') help = 'The AI service could not review these answers. You can share the response report with a teacher.';
+    if (delayed) help += ' Try again after '+new Date(state.after).toLocaleString(undefined,{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'})+'.';
+    return '<p>'+escape(help)+' Your responses are saved.</p>'+(state.reason === 'invalid' ? '' : '<div><button data-go="retry-assessment" '+(delayed?'disabled':'')+'>Retry writing review</button></div>');
+  }
+  return '<p>For a writing estimate and a suggestion to practise, send your answers for an AI review.</p><p class="small">'+aiPrivacy()+'</p><div><button data-go="assess">Send my writing for AI feedback</button></div>';
+}
+
+function updateWritingResult() {
+  if (screen !== 'results') return;
+  const score = writingScore();
+  byId('writing-estimate').textContent = score.value;
+  byId('writing-source').textContent = score.detail;
+  const hadFocus = byId('ai-feedback-body').contains(document.activeElement);
+  byId('ai-feedback-body').innerHTML = writingFeedback();
+  if (hadFocus) byId('writing-feedback-title').focus({preventScroll:true});
+  updateCertificateState();
+}
+
+function updateCertificateState() {
+  const waiting = activeAssessment?.started === attempt.started;
+  byId('download-certificate').disabled = waiting;
+  byId('certificate-help').textContent = waiting
+    ? 'You can enter your name now. Your certificate will be ready when the writing review finishes.'
+    : 'Download a named copy of your skill profile. If you add a writing review later, you can download an updated copy.';
+}
+
+async function assessWriting() {
+  if (!attempt?.ended || activeAssessment?.started === attempt.started || attempt.aiReview?.status === 'done' || writingEligibility() !== 'ready') return;
+  const started = attempt.started;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 90000);
+  activeAssessment = {started, controller};
+  attempt.aiConsent = true;
+  attempt.aiReview = {status:'requested'};
+  save(); updateWritingResult();
+  let review = {status:'error', reason:'unavailable'};
+  try {
+    const answers = Object.fromEntries(writing.tasks.map(task => [task.id, attempt.samples[task.id].trim()]));
+    const send = () => fetch('/english/tests/api/writing', {
+      method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({test:mode, answers}), signal:controller.signal
+    });
+    // A timer can expire in two open tabs at once. Let the first one send the sample.
+    const response = navigator.locks
+      ? await navigator.locks.request(key+'-writing-'+started,{ifAvailable:true},lock => lock ? send() : null)
+      : await send();
+    if (!response) {
+      review = {status:'requested'};
+    } else if (response.ok) {
+      const data = await response.json();
+      const levels = writingRubric.map(row => row.level);
+      const permitted = levels.slice(0,levels.indexOf(writing.ceiling)+1);
+      if ((data.level === null || permitted.includes(data.level)) && typeof data.feedback === 'string' && data.feedback.trim() &&
+          typeof data.nextStep === 'string' && data.nextStep.trim() && typeof data.evidence === 'string') {
+        review = {status:'done', level:data.level, feedback:data.feedback, evidence:data.evidence, nextStep:data.nextStep};
+      }
+    } else {
+      if (response.status === 429) review.reason = 'busy';
+      if ([400,413,415].includes(response.status)) review.reason = 'invalid';
+      const delay = Number(response.headers.get('Retry-After'));
+      if (Number.isFinite(delay) && delay > 0) review.after = Date.now()+delay*1000;
+    }
+  } catch { /* The learner can retry after a lost connection or timeout. */ }
+  finally { clearTimeout(timeout); }
+  if (activeAssessment?.controller !== controller) return;
+  activeAssessment = null;
+  if (attempt?.started !== started || !attempt.ended) return;
+  if (attempt.aiReview?.status !== 'done') {attempt.aiReview = review; save();}
+  updateWritingResult();
+}
+
 function writingScore() {
   const filled=writing.tasks.filter(t=>attempt.samples[t.id]?.trim()).length;
   if(!filled) return {value:'No sample',detail:'No written response submitted'};
-  if(!attempt.reviewer) return {value:'Awaiting review',detail:'Written response saved'};
-  return {value:attempt.reviewer.level, detail:'Reviewer rating · '+attempt.reviewer.name};
+  const ai = attempt.aiReview?.status === 'done' ? {
+    aiValue:attempt.aiReview.level || 'Insufficient evidence', aiFeedback:attempt.aiReview.feedback, aiNextStep:attempt.aiReview.nextStep
+  } : null;
+  if(attempt.reviewer) return {value:attempt.reviewer.level, detail:'Reviewer rating · '+attempt.reviewer.name,
+    ...ai};
+  if(ai) return {value:ai.aiValue, detail:'AI writing estimate', ...ai};
+  if(filled < writing.tasks.length) return {value:'Insufficient evidence',detail:'One writing task was left blank'};
+  if(activeAssessment?.started===attempt.started) return {value:'In review',detail:'AI feedback is on its way'};
+  return {value:'Awaiting review',detail:'Written response saved'};
 }
 function scoreList(){
   return test.sections.map(s=>{
@@ -189,16 +312,24 @@ function rubricForm() {
 function results() {
   const scores=scoreList();
   main.innerHTML=`<div class="stack"><div class="section-head"><p class="meta">${escape(testName)} · ${mode} min</p><h1>Your skill profile</h1><p class="lead">${attempt.reason==='time'?'Time is up. Your saved responses were submitted. ':''}These practice estimates apply to the skills sampled here. Speaking was not assessed.</p></div>
-    <section class="result-grid" aria-label="Skill results">${scores.map(s=>`<article class="card"><h2>${escape(s.title)}</h2><strong class="estimate">${escape(s.value)}</strong><p class="small">${escape(s.detail)}</p></article>`).join('')}</section>
-    <section class="card stack"><h2>Your practice certificate</h2><p class="lead">Download a named copy of the skill profile above. You can update it after your writing has been reviewed.</p><form id="certificate-form" class="stack"><div class="field wide"><label for="learner-name">Name on the certificate</label><input id="learner-name" type="text" maxlength="85" autocomplete="name" required value="${escape(attempt.name)}"></div><div class="actions"><button type="submit" class="primary">Download certificate (PNG)</button><button type="button" data-go="report">Download response report</button></div></form></section>
-    <details><summary>How your levels were estimated</summary><div class="stack"><p>${escape(scoringNote)}</p>${scores.filter(s=>s.score).map(s=>'<div><h3>'+escape(s.title)+'</h3><p>'+s.score.bands.map(b=>escape(b.level)+': '+b.correct+'/'+b.total).join(' · ')+'</p></div>').join('')}<p>A writing judgement is entered locally by the reviewer named in your profile. It is separate from the automatically marked questions.</p><p><a href="${sourceURL}">Read the CEFR level descriptions from the Council of Europe</a></p></div></details>
+    <section class="result-grid" aria-label="Skill results">${scores.map(s=>`<article class="card"><h2>${escape(s.title)}</h2><strong class="estimate" ${s.title==='Writing'?'id="writing-estimate"':''}>${escape(s.value)}</strong><p class="small" ${s.title==='Writing'?'id="writing-source"':''}>${escape(s.detail)}</p></article>`).join('')}</section>
+    <section id="writing-feedback" class="card stack" aria-labelledby="writing-feedback-title"><h2 id="writing-feedback-title" tabindex="-1">AI writing feedback</h2><div id="ai-feedback-body" class="stack" aria-live="polite">${writingFeedback()}</div></section>
+    <section class="card stack"><h2>Your practice certificate</h2><p class="lead" id="certificate-help"></p><form id="certificate-form" class="stack"><div class="field wide"><label for="learner-name">Name on the certificate</label><input id="learner-name" type="text" maxlength="85" autocomplete="name" required value="${escape(attempt.name)}"></div><div class="actions"><button id="download-certificate" type="submit" class="primary">Download certificate (PNG)</button><button type="button" data-go="report">Download response report</button></div></form></section>
+    <details><summary>How your levels were estimated</summary><div class="stack"><p>${escape(scoringNote)}</p>${scores.filter(s=>s.score).map(s=>'<div><h3>'+escape(s.title)+'</h3><p>'+s.score.bands.map(b=>escape(b.level)+': '+b.correct+'/'+b.total).join(' · ')+'</p></div>').join('')}<p>The AI reads your writing against the test rubric, including how well your reader can follow and act on what you wrote. It can make mistakes. A teacher can also review your work using the same rubric. The writing result identifies who rated it.</p><p><a href="${sourceURL}">Read the CEFR level descriptions from the Council of Europe</a></p></div></details>
     ${test.sections.map(reviewSection).join('')}${rubricForm()}
     <div class="actions"><a class="button" href="../">All tests</a><button data-go="restart">Take this test again</button></div>
     <p class="small">Independent CEFR-aligned practice. These results are an informal estimate from a limited sample. <a href="${sourceURL}">About the CEFR levels</a></p></div>`;
+  updateCertificateState();
 }
 function report(){
   const text=[testName+' · '+mode+' minutes',attempt.name||'Learner',new Date(attempt.ended).toLocaleDateString('en-GB'),''];
   for(const row of scoreList())text.push(row.title+': '+row.value+' ('+row.detail+')');
+  if(attempt.aiReview?.status==='done'){
+    const review=attempt.aiReview;
+    text.push('', 'AI WRITING FEEDBACK', 'Estimated writing level: '+(review.level || 'Insufficient evidence'), review.feedback);
+    if(review.evidence)text.push('From your writing: “'+review.evidence+'”');
+    text.push('Try this next: '+review.nextStep,'');
+  }
   if(attempt.reviewer)text.push('Writing review: '+attempt.reviewer.note);
   for(const section of test.sections){
     text.push('',section.title.toUpperCase());
@@ -210,7 +341,12 @@ function report(){
   const a=Object.assign(document.createElement('a'),{href,download:'English-proficiency-'+mode+'-minute-report.txt'});a.click();setTimeout(()=>URL.revokeObjectURL(href),5000);
 }
 function tick() {
-  if (!attempt || attempt.ended) return;
+  if (!attempt) return;
+  if (attempt.ended) {
+    const retry=main.querySelector('button[data-go="retry-assessment"]:disabled');
+    if(retry && attempt.aiReview?.after <= Date.now())updateWritingResult();
+    return;
+  }
   const left=attempt.deadline-Date.now();
   if(left<=0){finish('time');return;}
   const node=byId('clock')||byId('ready-clock');
@@ -235,12 +371,18 @@ main.addEventListener('click',e=>{
     case 'back':step(-1);break;
     case 'next':step(1);break;
     case 'submit':finishPrompt();break;
+    case 'assess':
+    case 'retry-assessment':assessWriting();break;
     case 'restart':ask('Start another attempt?', 'This will replace your saved answers on this device. Download your certificate and report first if you want to keep them.', 'Start again',newAttempt);break;
     case 'report':report();break;
   }
 });
 main.addEventListener('input',e=>{
   const el=e.target;
+  if(el.id==='ai-consent' && attempt && !attempt.ended){
+    if(Date.now()>=attempt.deadline){finish('time');return;}
+    attempt.aiConsent=el.checked;save();return;
+  }
   if(screen==='results' && el.id==='learner-name'){attempt.name=el.value.trim();save();return;}
   if(screen!=='work')return;
   if(Date.now()>=attempt.deadline){finish('time');return;}
@@ -256,6 +398,7 @@ main.addEventListener('submit',async e=>{
     for(const field of [name,note]) {if(!field.value.trim()){field.value='';field.reportValidity();return;}}
     attempt.reviewer={name:name.value.trim(),level:byId('writing-level').value,note:note.value.trim()};save();render(true);notice.textContent='Writing review saved. Your certificate now includes the reviewer’s judgement.';
   }else if(e.target.id==='certificate-form'){
+    if(activeAssessment?.started === attempt.started)return;
     const name=byId('learner-name');if(!name.value.trim()){name.value='';name.reportValidity();return;}
     attempt.name=name.value.trim();save();
     try{await downloadCertificate({name:attempt.name,testName,minutes:mode,ended:attempt.ended,scores:scoreList()});notice.textContent='Your certificate is ready to download.';}

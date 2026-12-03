@@ -1,4 +1,6 @@
 import publicKey from './ielts-verification-key.json';
+import { assessWriting } from './writing.mjs';
+export { WritingBudget } from './writing-budget.mjs';
 
 const tests = '/english/tests/';
 const issuer = 'ronn.cc/english/tests';
@@ -159,6 +161,7 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith(tests)) return env.ASSETS.fetch(request);
     const path = url.pathname.slice(tests.length);
+    if (path === 'api/writing') return assessWriting(request, env);
     if (path === 'api/access') return access(request, url);
     const file = fileFor(path, url);
     if (file) return serveRestricted(request, url, file, env.ASSETS);
