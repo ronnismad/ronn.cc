@@ -1,0 +1,12 @@
+{
+  "kty": "EC",
+  "x": "72qXvVcxX3PPzBKlS7DMPT7qvhmqj_V3FdGQDE1GdgQ",
+  "y": "Tz5uIQAEM3XNSlIaqpMgE0RzBM-KpI9F-MbJlNbnSFA",
+  "crv": "P-256",
+  "alg": "ES256",
+  "kid": "ronn-ielts-2026-01",
+  "ext": true,
+  "key_ops": [
+    "verify"
+  ]
+}

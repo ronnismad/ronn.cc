@@ -1,0 +1,35 @@
+.certificate-section .certificate-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.certificate-section .certificate-field {
+  display: grid;
+  flex: 1 1 250px;
+  gap: 6px;
+  max-width: 400px;
+}
+
+.certificate-section label {
+  font-weight: 650;
+}
+
+.certificate-section input {
+  width: 100%;
+  min-height: 42px;
+}
+
+.certificate-section canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 760px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.certificate-section .certificate-status:empty {
+  display: none;
+}

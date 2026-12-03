@@ -21,3 +21,14 @@
 .teacher-hire-shortcuts a { max-width:100%; overflow-wrap:anywhere; }
 @media(max-width:700px) { .teaching-hero { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:1000px) { .teacher-hiring-grid { grid-template-columns:1fr; } }
+
+.ielts-invitation {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:1.25rem 2rem; margin:0 0 clamp(2.5rem,5vw,4.5rem); padding:clamp(1.25rem,3vw,2.25rem);
+  border:1px solid var(--line); border-inline-start:3px solid var(--english-accent);
+  border-radius:12px; background:var(--panel); scroll-margin-top:7rem;
+}
+.ielts-invitation > div { flex:1 1 27rem; }
+.ielts-invitation h2 { margin:0 0 .55rem; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.16; }
+.ielts-invitation p { margin:0; max-width:64ch; line-height:1.6; color:var(--fg); }
+.ielts-invitation .btn { gap:.65rem; white-space:normal; }
