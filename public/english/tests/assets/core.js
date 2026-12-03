@@ -9,7 +9,8 @@
   };
   const levels = { easy: 'Easy', medium: 'Medium', difficult: 'Difficult' };
   const tracks = { academic: 'Academic', general: 'General Training' };
-  const storage = `english-testing-ielts-v1:${location.pathname.replace(/\/index\.html$/, '/')}`;
+  // Keep saved attempts from the original /english/tests/ entry point.
+  const storage = 'english-testing-ielts-v1:/english/tests/';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   const title = value => value[0].toUpperCase() + value.slice(1);
   const formatTime = seconds => {

@@ -1,0 +1,55 @@
+.learning-page {
+  --honey: #e9c690;
+  --honey-ink: #2a241b;
+  --paper: #222320;
+  --hairline: #555044;
+  --copy: #cdc9be;
+  background: radial-gradient(ellipse at 80% -10%, #b88d4b19, transparent 52rem), var(--bg);
+}
+html[data-theme="light"] .learning-page {
+  --honey: #755024;
+  --honey-ink: #fff8ed;
+  --paper: #eeede5;
+  --hairline: #b3ac99;
+  --copy: #514f44;
+}
+.learning-skip { position:absolute; top:-10rem; left:1rem; z-index:100; padding:.8rem; color:var(--honey-ink); background:var(--honey); }
+.learning-skip:focus { top:1rem; }
+.learning-main { padding-block:clamp(2rem,5vw,4.5rem); }
+.learning-hero { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); overflow:hidden; border:1px solid var(--hairline); border-radius:18px; background:var(--paper); }
+.learning-heading { padding:clamp(1.45rem,4vw,3.7rem); align-self:center; }
+.learning-back,.quiet-link { color:var(--honey); text-underline-offset:.24em; font-weight:550; }
+.learning-back { display:inline-flex; align-items:center; min-height:44px; gap:.4rem; }
+.learning-heading h1 { margin:.45em 0 .25em; max-width:13em; color:var(--fg); font:italic 500 clamp(2.7rem,5.6vw,5rem)/1.02 var(--site-serif,Georgia,serif); letter-spacing:-.045em; }
+.learning-heading p,.picker-copy { max-width:53ch; color:var(--copy); font-size:1.05rem; line-height:1.65; margin:0; }
+.learning-photo { position:absolute; inset:0 0 0 auto; width:45%; height:100%; object-fit:cover; object-position:50% 35%; }
+html:lang(zh) .learning-heading h1 { font-size:clamp(2.2rem,4.4vw,3.65rem); line-height:1.12; }
+.test-picker,.resource-grid { margin-top:clamp(2rem,5vw,4rem); }
+.picker-nav { display:inline-flex; max-width:100%; border:1px solid var(--hairline); border-radius:12px; padding:4px; gap:4px; background:var(--paper); }
+.picker-nav a { display:grid; place-items:center; color:var(--fg); font-weight:600; padding:.55rem clamp(.65rem,2vw,1.5rem); min-height:46px; text-align:center; border-radius:8px; text-decoration:none; line-height:1.25; }
+.picker-nav a[aria-selected="true"] { background:var(--honey); color:var(--honey-ink); }
+.test-picker section { margin:1.7rem 0 0; scroll-margin-top:7rem; }
+.test-picker h2,.resource-grid h2 { margin:0 0 .45rem; color:var(--fg); font-size:clamp(1.65rem,3vw,2.25rem); letter-spacing:-.04em; }
+.picker-copy { max-width:72ch; }
+.test-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:1rem; margin-top:1.4rem; }
+.test-choice { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:clamp(1.25rem,2.5vw,2rem); border-radius:14px; background:var(--paper); border:1px solid var(--hairline); color:var(--fg); text-decoration:none; transition:border-color .18s ease; }
+.test-choice:hover,.resource-link:hover { border-color:var(--honey); }
+.test-meta { color:var(--honey); font-size:.93rem; font-weight:650; }
+.test-choice h3 { margin:.65rem 0 .4rem; color:var(--fg); font-size:clamp(1.32rem,2.5vw,1.8rem); line-height:1.2; letter-spacing:-.035em; }
+.test-choice p,.resource-link small { color:var(--copy); line-height:1.6; font-size:1rem; margin:0; }
+.test-action { display:flex; justify-content:space-between; align-items:center; gap:1rem; width:100%; color:var(--honey); font-weight:600; margin-top:auto; padding-top:1.4rem; }
+.test-action b { font-size:1.3rem; }
+.quiet-link { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; margin-top:1rem; }
+.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:2rem; }
+.resource-link { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--hairline); color:var(--honey); text-decoration:none; }
+.resource-link strong,.resource-link small { display:block; }
+.resource-link strong { margin-bottom:.2rem; color:var(--fg); font-size:1.15rem; }
+.learning-main a:focus-visible { outline:3px solid var(--honey); outline-offset:3px; }
+@media(max-width:640px) {
+  .learning-hero { grid-template-columns:1fr; }
+  .learning-photo { position:static; width:100%; aspect-ratio:2.9; min-height:0; max-height:12rem; height:auto; }
+  .learning-heading { padding:1rem 1.3rem 1.4rem; }
+  .learning-heading h1 { margin-top:.2em; }
+  .picker-nav { display:flex; } .picker-nav a { flex:1; }
+  .test-grid { grid-template-columns:1fr; }
+}

@@ -22,13 +22,21 @@
 @media(max-width:700px) { .teaching-hero { grid-template-columns:minmax(0,1fr); } }
 @media(max-width:1000px) { .teacher-hiring-grid { grid-template-columns:1fr; } }
 
-.ielts-invitation {
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:1.25rem 2rem; margin:0 0 clamp(2.5rem,5vw,4.5rem); padding:clamp(1.25rem,3vw,2.25rem);
-  border:1px solid var(--line); border-inline-start:3px solid var(--english-accent);
-  border-radius:12px; background:var(--panel); scroll-margin-top:7rem;
+/* Two routes for learners, just before the teaching CV. */
+.learning-pair {
+  --learning-gold:#edc891; --learning-ink:#29231a; display:grid; grid-template-columns:1fr 1fr;
+  gap:2px; padding:2px; border-radius:16px; background:#645139; margin:0 0 1.5rem;
+  scroll-margin-top:var(--site-header-offset,7rem);
 }
-.ielts-invitation > div { flex:1 1 27rem; }
-.ielts-invitation h2 { margin:0 0 .55rem; font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.16; }
-.ielts-invitation p { margin:0; max-width:64ch; line-height:1.6; color:var(--fg); }
-.ielts-invitation .btn { gap:.65rem; white-space:normal; }
+.learning-pair a { display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:clamp(1.25rem,3.3vw,2.4rem); border-radius:14px 0 0 14px;
+  background:linear-gradient(105deg,#f2d8a8,var(--learning-gold)); color:var(--learning-ink); text-decoration:none; }
+.learning-pair a + a { border-radius:0 14px 14px 0; background:#292620; color:#f4dfbc; }
+.learning-pair strong,.learning-pair small {display:block}
+.learning-pair strong {font-size:clamp(1.45rem,2.7vw,2.15rem); line-height:1.2; letter-spacing:-.035em}
+.learning-pair small {font-size:.97rem; line-height:1.5; margin-top:.35rem;}
+.learning-pair i {font-style:normal; font-size:1.6rem;}
+.learning-pair a:hover strong {text-decoration:underline; text-underline-offset:.15em;}
+.learning-pair a:focus-visible {outline:3px solid currentColor; outline-offset:-7px;}
+html[data-theme="light"] .learning-pair a + a {background:#f2eadc; color:#463720;}
+@media(max-width:540px){.learning-pair{grid-template-columns:1fr}.learning-pair a{border-radius:14px 14px 0 0}.learning-pair a + a{border-radius:0 0 14px 14px}}

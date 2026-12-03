@@ -4,9 +4,9 @@
   const { escape: h, sections, quickModes, secondsFor, levels, tracks, title, formatTime, words, read, write, dataFor, objectiveCount, speakingSteps } = IELTS;
   const appName = "Ronn's IELTS Mock Test";
   const logoURL = 'assets/ronn-wordmark.png';
-  const englishURL = '/english/';
   const freeBank = window.IELTS_BANK;
   const main = document.querySelector('#main');
+  document.querySelector('.skip').href = location.pathname + location.search + '#main';
   const header = document.querySelector('#header');
   const footer = document.querySelector('#footer');
   const dialog = document.querySelector('#dialog');
@@ -115,7 +115,7 @@
       footer.hidden = true;
       return;
     }
-    header.innerHTML = `<div class="wrap"><a class="brand" data-action="home" href="./" aria-label="${h(appName)} home"><span class="brand-logo"><img src="${logoURL}" alt="Ronn" width="798" height="212"><span aria-hidden="true">Ronn</span></span><span class="brand-text">IELTS practice</span></a><div class="row"><a class="english-link" href="${englishURL}">← English teaching</a>${themeButton()}</div></div>`;
+    header.innerHTML = `<div class="wrap"><a class="brand" data-action="home" href="/english/tests/ielts/" aria-label="${h(appName)} home"><span class="brand-logo"><img src="${logoURL}" alt="Ronn" width="798" height="212"><span aria-hidden="true">Ronn</span></span><span class="brand-text">IELTS practice</span></a><div class="row"><a class="english-link" href="/english/tests/#ielts">← All tests</a>${themeButton()}</div></div>`;
     footer.hidden = false;
     footer.innerHTML = `<div class="wrap row spread"><span>Independent practice with original questions.</span><a href="https://www.ielts.org/take-a-test/test-types/ielts-academic-test/ielts-online" target="_blank" rel="noopener">Official IELTS Online format</a></div>`;
   }
@@ -153,6 +153,17 @@
       }).join('')}</div></details>
       <details class="format-note"><summary>How practice scores work</summary><p>Listening and Reading are marked automatically. Writing and Speaking are for self-review or feedback from your teacher. You can download your responses and a practice certificate.</p><p>The full Academic mock follows the four-section structure of computer-delivered IELTS. Official IELTS Online Speaking uses a live examiner. Here you practise with recorded questions.</p></details>
     </div>`;
+    const format = new URLSearchParams(location.search).get('format');
+    if (['quick-15', 'quick-30', 'full'].includes(format)) {
+      main.querySelectorAll('.mode-list .test-option').forEach(card => {
+        if (!card.querySelector(`[data-action="start-${format}"]`)) card.remove();
+      });
+      main.querySelector('#mode-title').textContent = 'Your selected test';
+      const other = document.createElement('a');
+      other.href = '/english/tests/ielts/';
+      other.textContent = 'See all IELTS formats';
+      main.querySelector('.mode-list').append(other);
+    }
     updateLevelNote();
   }
 

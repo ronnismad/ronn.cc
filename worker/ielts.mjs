@@ -16,7 +16,7 @@ function decode(segment) {
   return Uint8Array.from(raw, ch => ch.charCodeAt(0));
 }
 function canUse(claims, mode) {
-  return claims && (claims.scope === mode || claims.scope === 'both');
+  return claims && (claims.scope === mode || claims.scope === 'all' || claims.scope === 'both');
 }
 
 async function verify(code) {
@@ -33,7 +33,7 @@ async function verify(code) {
       await verificationKey, sig, utf8.encode(head + '.' + body))) return null;
     const claims = JSON.parse(new TextDecoder().decode(decode(body)));
     const now = Math.floor(Date.now() / 1000);
-    if (claims.iss !== issuer || ![...modes, 'both'].includes(claims.scope) ||
+    if (claims.iss !== issuer || ![...modes, 'all', 'both'].includes(claims.scope) ||
         !Number.isSafeInteger(claims.iat) || !Number.isSafeInteger(claims.exp) ||
         claims.iat > now + 120 || claims.exp <= now || claims.exp <= claims.iat ||
         typeof claims.jti !== 'string' || !claims.jti || !claims.keys ||
