@@ -1,230 +1,230 @@
 export const wordHunt = [
   {
     id: "library-place",
-    pictureAlt: "A red ribbon sticks out from between the pages of a closed book.",
-    clue: "You need to close your book for lunch. What can you slip between the pages to save your place?",
-    choices: ["bookmark", "label", "lid"],
+    pictureAlt: "A red ribbon sticks out of a book.",
+    clue: "What helps you find your page again?",
+    choices: ["bookmark", "crayon", "key"],
     answer: "bookmark",
-    example: "I put a bookmark on page twenty.",
-    tip: "A bookmark marks a place in a book. A label tells you what something is."
+    example: "My bookmark goes on this page.",
+    tip: "Keep it between two pages."
   },
   {
     id: "dark-tent",
-    pictureAlt: "A beam of light shines inside a tent.",
-    clue: "It is dark inside your tent. What can you switch on and point at your bag?",
-    choices: ["compass", "torch", "whistle"],
+    pictureAlt: "A light shines on a bag in a dark tent.",
+    clue: "What can you switch on in a dark tent?",
+    choices: ["hat", "torch", "cup"],
     answer: "torch",
-    example: "Shine the torch into the tent.",
-    tip: "In British English, a torch is a light you can carry. In American English, it is a flashlight."
+    example: "I can see with my torch.",
+    tip: "A torch is a light you can carry."
   },
   {
     id: "fruit-share",
-    pictureAlt: "One curved piece sits beside a peeled orange.",
-    clue: "You have one orange to share with a friend. After peeling it, what do you call one of its curved pieces?",
-    choices: ["seed", "peel", "segment"],
-    answer: "segment",
-    example: "I gave my friend three orange segments.",
-    tip: "A segment is one part of something larger. An orange splits naturally into segments."
+    pictureAlt: "A round fruit with thick skin is in pieces.",
+    clue: "Which fruit can you peel and pull into pieces?",
+    choices: ["apple", "plum", "orange"],
+    answer: "orange",
+    example: "I peel my orange.",
+    tip: "One orange can have lots of juicy pieces."
   },
   {
     id: "soup-server",
-    pictureAlt: "A long-handled tool with a deep, rounded end reaches into a pot of soup.",
-    clue: "Everyone wants soup. Which tool has a deep bowl and a long handle for serving it?",
-    choices: ["ladle", "grater", "whisk"],
-    answer: "ladle",
-    example: "I filled each bowl with a ladle of soup.",
-    tip: "One ladle of soup means the amount the ladle holds, just like one spoonful of sugar."
+    pictureAlt: "A big spoon lifts hot food from a pot.",
+    clue: "What hot food can you eat with a spoon?",
+    choices: ["soup", "toast", "chips"],
+    answer: "soup",
+    example: "My soup is hot.",
+    tip: "Say “a bowl of soup”."
   },
   {
     id: "shorten-paper",
-    pictureAlt: "Two blades with finger loops sit beside a paper crown.",
-    clue: "Your paper crown is too tall. What can you open and close to cut a strip off the top?",
-    choices: ["ruler", "scissors", "stapler"],
+    pictureAlt: "A hand cuts yellow paper for a crown.",
+    clue: "What can you use to cut a paper crown?",
+    choices: ["glue", "scissors", "paint"],
     answer: "scissors",
-    example: "Can I borrow a pair of scissors?",
-    tip: "Say 'a pair of scissors' for one tool. Use 'these scissors' when you point to it."
+    example: "I cut the paper with scissors.",
+    tip: "Say “a pair of scissors”."
   },
   {
     id: "playground-line",
-    pictureAlt: "Children stand one behind another, waiting to use a slide.",
-    clue: "Several children are waiting their turn for the slide. What do you call the line they have formed?",
-    choices: ["crowd", "team", "queue"],
-    answer: "queue",
-    example: "I joined the queue for the slide.",
-    tip: "Join a queue means go to the back of the line and wait your turn."
+    pictureAlt: "Children wait by steps and a long red slope.",
+    clue: "What has steps and a long, smooth way down?",
+    choices: ["swing", "bench", "slide"],
+    answer: "slide",
+    example: "I go down the slide.",
+    tip: "Climb up the steps, then go down."
   },
   {
     id: "butterfly-watch",
-    pictureAlt: "Two lenses sit side by side at the water’s edge. A bird swims in the distance.",
-    clue: "A bird is on the far side of the lake. What can you hold up to both eyes to see its feathers?",
-    choices: ["binoculars", "goggles", "headphones"],
+    pictureAlt: "Two round lenses face you. A duck swims far away.",
+    clue: "What helps you see a bird far away?",
+    choices: ["binoculars", "boots", "gloves"],
     answer: "binoculars",
-    example: "We watched the bird through binoculars.",
-    tip: "Say 'look through binoculars' when you use them to see something far away."
+    example: "I can see the duck through my binoculars.",
+    tip: "Say “look through binoculars”."
   },
   {
     id: "bike-signal",
-    pictureAlt: "A small metal dome with a thumb lever sits on a bicycle handlebar.",
-    clue: "Someone is walking ahead of your bicycle. What can you ring to let them know you are there?",
-    choices: ["brake", "bell", "pedal"],
+    pictureAlt: "A round metal cap sits on a bike handle.",
+    clue: "What can you ring on your bike?",
+    choices: ["seat", "bell", "wheel"],
     answer: "bell",
-    example: "I rang my bell before I rode past.",
-    tip: "You ring a bell today. If you did it yesterday, say 'I rang the bell'."
+    example: "I ring my bike bell.",
+    tip: "A bell goes “ding!”"
   },
   {
     id: "map-puzzle",
-    pictureAlt: "A round dial with a pointed needle lies on a map.",
-    clue: "Your map says to walk north. Which tool has a needle that helps you find north?",
-    choices: ["clock", "scale", "compass"],
-    answer: "compass",
-    example: "We used a compass to find north.",
-    tip: "North, south, east and west are directions. Say 'walk north' or 'go east'."
+    pictureAlt: "A round tool sits on paper that shows roads.",
+    clue: "What shows roads and towns on paper?",
+    choices: ["map", "clock", "flag"],
+    answer: "map",
+    example: "I find our town on the map.",
+    tip: "Say “on the map”."
   },
   {
     id: "wet-boots",
-    pictureAlt: "Yellow boots splash in shallow water after rain.",
-    clue: "Rain has left a small pool of water in the playground. What did you just splash in?",
-    choices: ["puddle", "pond", "stream"],
+    pictureAlt: "Yellow boots splash in water after the rain.",
+    clue: "It rained. What can you splash in?",
+    choices: ["puddle", "path", "cloud"],
     answer: "puddle",
-    example: "My boots splashed in a puddle.",
-    tip: "A puddle often forms after rain. A stream is water that flows."
+    example: "I jump in a puddle.",
+    tip: "A puddle is a little pool of water."
   },
   {
     id: "sleeping-seed",
-    pictureAlt: "A tiny green stem with its first leaves grows out of the soil.",
-    clue: "A green shoot has appeared where you planted a bean. What do you call this very young plant?",
-    choices: ["petal", "seedling", "branch"],
-    answer: "seedling",
-    example: "Our bean seedling has two leaves.",
-    tip: "You plant a seed. Once it starts growing, the young plant is a seedling."
+    pictureAlt: "Two green leaves grow out of the soil.",
+    clue: "What grows from a seed and has green leaves?",
+    choices: ["shell", "plant", "stone"],
+    answer: "plant",
+    example: "I give my plant some water.",
+    tip: "Plants need water to grow."
   },
   {
     id: "send-a-card",
-    pictureAlt: "A birthday card sits inside a red paper pocket with a pointed flap.",
-    clue: "You have written a birthday card. What can you slide it into and seal before posting it?",
-    choices: ["stamp", "postcard", "envelope"],
+    pictureAlt: "A birthday card sits in a red paper pocket.",
+    clue: "What do you put a birthday card in?",
+    choices: ["stamp", "pen", "envelope"],
     answer: "envelope",
-    example: "I wrote the address on the envelope.",
-    tip: "Put a card in an envelope and a stamp on the envelope."
+    example: "I put my card in the envelope.",
+    tip: "A card goes in. A stamp goes on."
   },
   {
     id: "dropped-pencil",
-    pictureAlt: "A pencil and curled wood shavings sit beside a small tool with a blade.",
-    clue: "Your pencil tip has snapped. What can you turn the pencil in to make a new point?",
-    choices: ["sharpener", "eraser", "clip"],
+    pictureAlt: "A small blue tool lies by a pencil and bits of wood.",
+    clue: "What gives your pencil a new point?",
+    choices: ["sharpener", "rubber", "ruler"],
     answer: "sharpener",
-    example: "I need a sharpener for my pencil.",
-    tip: "Sharp describes the point. To sharpen is to make it sharp. A sharpener is the tool."
+    example: "Can I use your pencil sharpener?",
+    tip: "Turn the pencil in the sharpener."
   },
   {
     id: "sand-castle",
-    pictureAlt: "A deep container with a curved handle stands beside a sandcastle.",
-    clue: "You want to carry water to your sandcastle. Which container has a handle and a wide open top?",
-    choices: ["sieve", "bucket", "bottle"],
+    pictureAlt: "A yellow handle hangs over water beside a sandcastle.",
+    clue: "What can you fill with water for your sandcastle?",
+    choices: ["spade", "bucket", "flag"],
     answer: "bucket",
-    example: "I carried a bucket of water from the sea.",
-    tip: "Use 'a bucket of' for an amount, as in 'a bucket of water' or 'a bucket of sand'."
+    example: "My bucket is full of water.",
+    tip: "Say “a bucket of sand”."
   },
   {
     id: "team-board",
-    pictureAlt: "A number display beside a football pitch shows two goals to one.",
-    clue: "The score is two goals to one. What can you look at beside the pitch to see both teams' scores?",
-    choices: ["calendar", "timetable", "scoreboard"],
+    pictureAlt: "Two big cards show 2 and 1 by a football field.",
+    clue: "What shows both teams’ goals at a football match?",
+    choices: ["flag", "whistle", "scoreboard"],
     answer: "scoreboard",
-    example: "The scoreboard showed our first goal.",
-    tip: "Score and board join to make scoreboard. Look for the smaller words inside a long word."
+    example: "The scoreboard shows 2–1.",
+    tip: "Look at the numbers to see who is winning."
   }
 ];
 
 export const sentenceBuilder = [
   {
     id: "borrow-a-pencil",
-    clue: "Your pencil is at home. Ask a friend if you can borrow one.",
-    chunks: ["Can I", "borrow", "a pencil?"],
-    tip: "Use 'Can I' plus a verb to ask permission. Borrow means take something and give it back later."
+    clue: "You forgot your pencil. Ask to use mine.",
+    chunks: ["Can I", "borrow", "your pencil?"],
+    tip: "If you borrow a pencil, you give it back later."
   },
   {
     id: "lost-hat",
-    clue: "Someone asks where your hat is. Say that it is under the bench.",
-    chunks: ["My hat", "is", "under", "the bench."],
-    tip: "If a hat is below a bench, say 'under the bench'. You can also sit 'under a tree'."
+    clue: "Look under the chair. Tell Dad where your hat is.",
+    chunks: ["My hat", "is", "under the chair."],
+    tip: "Try “under the bed” for something below your bed."
   },
   {
     id: "offer-water",
-    clue: "A friend looks thirsty. Offer them a drink of water.",
+    clue: "Your friend is thirsty. Offer a drink.",
     chunks: ["Would you", "like", "some water?"],
-    tip: "Start an offer with 'Would you like'. You can offer some water or an apple."
+    tip: "You can offer food too. Try “Would you like an apple?”"
   },
   {
     id: "yesterday-park",
-    clue: "Someone asks where you went yesterday. Tell them about your trip to the park.",
-    chunks: ["I", "went", "to", "the park."],
-    tip: "Go changes to went when you talk about a finished trip."
+    clue: "Where did you go yesterday?",
+    chunks: ["I", "went to", "the park."],
+    tip: "To talk about yesterday, try “I went to the zoo.”"
   },
   {
     id: "cooking-together",
-    clue: "You and a friend have a bowl and some flour. Say what you are doing right now.",
+    clue: "You and Dad are baking. What are you making?",
     chunks: ["We", "are making", "a cake."],
-    tip: "For something happening now, use 'we are' with a verb ending in -ing."
+    tip: "“We” means you and someone else."
   },
   {
     id: "count-the-ducks",
-    clue: "Your friend is feeding the ducks. Ask how many ducks they can see.",
-    chunks: ["How many", "ducks", "can you", "see?"],
-    tip: "Use 'how many' with things you can count. The noun is usually plural, as in 'how many ducks'."
+    clue: "Some ducks are swimming. Ask how many.",
+    chunks: ["How many", "ducks", "are there?"],
+    tip: "Use “How many” to ask someone to count."
   },
   {
     id: "classroom-glue",
-    clue: "The glue is on the other side of the table. Ask someone to pass it to you.",
-    chunks: ["Please", "pass", "me", "the glue."],
-    tip: "After 'pass', you can say who gets the item first, as in 'pass me the glue'."
+    clue: "The glue is near Sam. Ask him for it.",
+    chunks: ["Can you", "pass", "the glue?"],
+    tip: "At lunch, you can ask “Can you pass the bread?”"
   },
   {
     id: "missing-glove",
-    clue: "You find a glove beside the slide. Ask who owns it.",
-    chunks: ["Whose", "glove", "is", "this?"],
-    tip: "Start with 'whose' to ask who owns something. Try the same question with 'bag' or 'coat'."
+    clue: "You found a glove. Ask who lost it.",
+    chunks: ["Whose", "glove", "is this?"],
+    tip: "Try “Whose bag is this?” when you find a bag."
   },
   {
     id: "sister-swims",
-    clue: "Your sister goes swimming every Saturday. Tell a friend about her habit.",
-    chunks: ["My sister", "swims", "every Saturday."],
-    tip: "For a habit, say 'I swim' but 'she swims'. Add -s to the verb with he, she or it."
+    clue: "Your sister loves the pool. Say what she can do.",
+    chunks: ["My sister", "can", "swim."],
+    tip: "Use “I can swim” to talk about yourself."
   },
   {
     id: "share-paint",
-    clue: "There is one box of paints for two people. Suggest sharing it.",
-    chunks: ["Let's", "share", "the paints."],
-    tip: "Use 'let's' plus a verb when you suggest doing something together."
+    clue: "You both want to paint. Ask Sam to share.",
+    chunks: ["Let’s", "share", "the paints."],
+    tip: "“Let’s” invites someone to join you. Try “Let’s play!”"
   },
   {
     id: "weekend-plan",
-    clue: "A friend asks about your plans. Say you are going to visit your aunt.",
-    chunks: ["I'm", "going to", "visit", "my aunt."],
-    tip: "Use 'going to' plus a verb for a plan you have already made."
+    clue: "There’s no school today. Tell Dad your plan.",
+    chunks: ["I’m", "going to", "play outside."],
+    tip: "“I’m going to” starts a plan. Try “I’m going to draw.”"
   },
   {
     id: "compare-bikes",
-    clue: "Your old bike was heavy. Tell a friend how the new one compares.",
-    chunks: ["My new bike", "is", "lighter than", "my old one."],
-    tip: "Add -er to many short describing words when comparing two things. Light becomes lighter."
+    clue: "Your old bike was small. How big is your new bike?",
+    chunks: ["My new bike", "is", "bigger."],
+    tip: "Try “bigger” with shoes too. “My new shoes are bigger.”"
   },
   {
     id: "missing-pages",
-    clue: "Your friend missed a word while reading aloud. Ask them to say it again.",
-    chunks: ["Could you", "say", "that word", "again?"],
-    tip: "Use 'Could you' plus a verb for a polite request. Try it with 'help' or 'repeat'."
+    clue: "You didn’t hear Sam. What can you ask?",
+    chunks: ["Can you", "say that", "again?"],
+    tip: "“Again” means one more time."
   },
   {
     id: "eggs-in-nest",
-    clue: "A friend asks what is inside the nest. Tell them it holds three eggs.",
-    chunks: ["There", "are", "three eggs", "in the nest."],
-    tip: "Use 'there is' for one thing and 'there are' for more than one."
+    clue: "You see three eggs in a nest. Tell Mum.",
+    chunks: ["There", "are", "three eggs."],
+    tip: "Say “There is one egg” for just one."
   },
   {
     id: "choose-a-book",
-    clue: "Your friend finishes a book from the library. Ask which book they chose.",
-    chunks: ["Which book", "did", "you", "choose?"],
-    tip: "After 'did', use the basic verb. Ask 'Which book did you choose?' and answer 'I chose this one'."
+    clue: "Your friend sees two books. Ask which one they want.",
+    chunks: ["Which book", "do you", "want?"],
+    tip: "Try “Which colour do you want?” with a box of crayons."
   }
 ];

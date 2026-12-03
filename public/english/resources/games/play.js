@@ -1,14 +1,14 @@
-import { wordHunt, sentenceBuilder } from './kids.js?v=2';
+import { wordHunt, sentenceBuilder } from './kids.js?v=3';
 import { messageDesk } from './adults.js?v=threads1';
 
 const games = {
   'word-hunt': {
-    title: 'Word Hunt', category: 'Children · Vocabulary', style: 'hunt', items: wordHunt,
-    directions: 'Look at the picture, read the clue and choose the word that fits.'
+    title: 'Word Hunt', category: 'Kids · Words', style: 'hunt', items: wordHunt,
+    directions: 'Look at the picture. Pick the right word.'
   },
   'sentence-builder': {
-    title: 'Sentence Builder', category: 'Children · Grammar', style: 'build', items: sentenceBuilder,
-    directions: 'Choose the tiles in order. To move a tile back, select it in your sentence.'
+    title: 'Sentence Builder', category: 'Kids · Sentences', style: 'build', items: sentenceBuilder,
+    directions: 'Tap words to make a sentence. Tap a word in your sentence to put it back.'
   },
   'message-desk': {
     title: 'Message Desk', category: 'Adults · Everyday English', style: 'desk', items: messageDesk,
@@ -18,6 +18,11 @@ const games = {
 
 const gameId = new URLSearchParams(location.search).get('game');
 const game = Object.hasOwn(games, gameId) ? games[gameId] : null;
+const roundText = gameId === 'message-desk'
+  ? { review: 'Review question', results: 'See results', done: 'Round complete', reviewed: 'Review complete',
+      score: 'Correct on the first try this round.', retry: 'Retry missed questions', replay: 'Play five new questions', back: 'Choose another game' }
+  : { review: 'Try again', results: 'See my score', done: 'All done!', reviewed: 'All done!',
+      score: 'Right on your first try.', retry: 'Try these again', replay: 'Play again', back: 'Pick a game' };
 const panel = document.querySelector('#play-area');
 let round = [];
 let roundIndex = 0;
@@ -92,7 +97,7 @@ function newRound(review, moveFocus = true) {
 function progress() {
   const step = node('div', '', 'game-step');
   const label = node('span');
-  label.append(node('span', inReview ? 'Review question' : 'Question'), ' ', node('span', (roundIndex + 1) + ' / ' + round.length));
+  label.append(node('span', inReview ? roundText.review : 'Question'), ' ', node('span', (roundIndex + 1) + ' / ' + round.length));
   const track = node('span', '', 'game-track');
   track.setAttribute('aria-hidden', 'true');
   round.forEach((_, index) => track.append(node('i', '', index <= roundIndex ? 'reached' : '')));
@@ -118,7 +123,7 @@ function sentenceControls(item, finish) {
   const selected = [];
   const order = shuffled(item.chunks.map((_, i) => i));
   if (order.every((index, i) => index === i)) order.push(order.shift());
-  const check = button('Check sentence', () => {
+  const check = button('Check my sentence', () => {
     const correct = selected.every((index, position) => index === position);
     finish(correct, item.chunks.join(' '));
   }, 'game-primary');
@@ -194,7 +199,7 @@ function choiceControls(item, finish) {
 function finishQuestion(item, correct, feedback, descriptions) {
   if (!correct) missed.push(item);
   const isLast = roundIndex === round.length - 1;
-  const next = button(isLast ? 'See results' : 'Next question', () => {
+  const next = button(isLast ? roundText.results : 'Next question', () => {
     if (isLast) showResults();
     else {
       roundIndex++;
@@ -340,14 +345,14 @@ function showQuestion(moveFocus) {
 }
 
 function showResults() {
-  const heading = node('h2', inReview ? 'Review complete' : 'Round complete', 'game-complete');
+  const heading = node('h2', inReview ? roundText.reviewed : roundText.done, 'game-complete');
   heading.tabIndex = -1;
   const score = node('p', (round.length - missed.length) + ' / ' + round.length, 'result-score');
-  const explanation = node('p', 'Correct on the first try this round.', 'completion-copy');
+  const explanation = node('p', roundText.score, 'completion-copy');
   const actions = node('div', '', 'game-actions');
-  if (missed.length) actions.append(button('Retry missed questions', () => newRound(true), 'game-primary'));
-  actions.append(button('Play five new questions', () => newRound(false), missed.length ? '' : 'game-primary'));
-  const back = node('a', 'Choose another game', 'game-secondary');
+  if (missed.length) actions.append(button(roundText.retry, () => newRound(true), 'game-primary'));
+  actions.append(button(roundText.replay, () => newRound(false), missed.length ? '' : 'game-primary'));
+  const back = node('a', roundText.back, 'game-secondary');
   back.href = '/english/resources/#games';
   actions.append(back);
   panel.replaceChildren(heading, score, explanation, actions);
