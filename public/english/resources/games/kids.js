@@ -1,6 +1,7 @@
 export const wordHunt = [
   {
     id: "library-place",
+    pictureAlt: "A red ribbon sticks out from between the pages of a closed book.",
     clue: "You need to close your book for lunch. What can you slip between the pages to save your place?",
     choices: ["bookmark", "label", "lid"],
     answer: "bookmark",
@@ -9,6 +10,7 @@ export const wordHunt = [
   },
   {
     id: "dark-tent",
+    pictureAlt: "A beam of light shines inside a tent.",
     clue: "It is dark inside your tent. What can you switch on and point at your bag?",
     choices: ["compass", "torch", "whistle"],
     answer: "torch",
@@ -17,6 +19,7 @@ export const wordHunt = [
   },
   {
     id: "fruit-share",
+    pictureAlt: "One curved piece sits beside a peeled orange.",
     clue: "You have one orange to share with a friend. After peeling it, what do you call one of its curved pieces?",
     choices: ["seed", "peel", "segment"],
     answer: "segment",
@@ -25,6 +28,7 @@ export const wordHunt = [
   },
   {
     id: "soup-server",
+    pictureAlt: "A long-handled tool with a deep, rounded end reaches into a pot of soup.",
     clue: "Everyone wants soup. Which tool has a deep bowl and a long handle for serving it?",
     choices: ["ladle", "grater", "whisk"],
     answer: "ladle",
@@ -33,6 +37,7 @@ export const wordHunt = [
   },
   {
     id: "shorten-paper",
+    pictureAlt: "Two blades with finger loops sit beside a paper crown.",
     clue: "Your paper crown is too tall. What can you open and close to cut a strip off the top?",
     choices: ["ruler", "scissors", "stapler"],
     answer: "scissors",
@@ -41,6 +46,7 @@ export const wordHunt = [
   },
   {
     id: "playground-line",
+    pictureAlt: "Children stand one behind another, waiting to use a slide.",
     clue: "Several children are waiting their turn for the slide. What do you call the line they have formed?",
     choices: ["crowd", "team", "queue"],
     answer: "queue",
@@ -49,6 +55,7 @@ export const wordHunt = [
   },
   {
     id: "butterfly-watch",
+    pictureAlt: "Two lenses sit side by side at the water’s edge. A bird swims in the distance.",
     clue: "A bird is on the far side of the lake. What can you hold up to both eyes to see its feathers?",
     choices: ["binoculars", "goggles", "headphones"],
     answer: "binoculars",
@@ -57,6 +64,7 @@ export const wordHunt = [
   },
   {
     id: "bike-signal",
+    pictureAlt: "A small metal dome with a thumb lever sits on a bicycle handlebar.",
     clue: "Someone is walking ahead of your bicycle. What can you ring to let them know you are there?",
     choices: ["brake", "bell", "pedal"],
     answer: "bell",
@@ -65,6 +73,7 @@ export const wordHunt = [
   },
   {
     id: "map-puzzle",
+    pictureAlt: "A round dial with a pointed needle lies on a map.",
     clue: "Your map says to walk north. Which tool has a needle that helps you find north?",
     choices: ["clock", "scale", "compass"],
     answer: "compass",
@@ -73,6 +82,7 @@ export const wordHunt = [
   },
   {
     id: "wet-boots",
+    pictureAlt: "Yellow boots splash in shallow water after rain.",
     clue: "Rain has left a small pool of water in the playground. What did you just splash in?",
     choices: ["puddle", "pond", "stream"],
     answer: "puddle",
@@ -81,6 +91,7 @@ export const wordHunt = [
   },
   {
     id: "sleeping-seed",
+    pictureAlt: "A tiny green stem with its first leaves grows out of the soil.",
     clue: "A green shoot has appeared where you planted a bean. What do you call this very young plant?",
     choices: ["petal", "seedling", "branch"],
     answer: "seedling",
@@ -89,6 +100,7 @@ export const wordHunt = [
   },
   {
     id: "send-a-card",
+    pictureAlt: "A birthday card sits inside a red paper pocket with a pointed flap.",
     clue: "You have written a birthday card. What can you slide it into and seal before posting it?",
     choices: ["stamp", "postcard", "envelope"],
     answer: "envelope",
@@ -97,6 +109,7 @@ export const wordHunt = [
   },
   {
     id: "dropped-pencil",
+    pictureAlt: "A pencil and curled wood shavings sit beside a small tool with a blade.",
     clue: "Your pencil tip has snapped. What can you turn the pencil in to make a new point?",
     choices: ["sharpener", "eraser", "clip"],
     answer: "sharpener",
@@ -105,6 +118,7 @@ export const wordHunt = [
   },
   {
     id: "sand-castle",
+    pictureAlt: "A deep container with a curved handle stands beside a sandcastle.",
     clue: "You want to carry water to your sandcastle. Which container has a handle and a wide open top?",
     choices: ["sieve", "bucket", "bottle"],
     answer: "bucket",
@@ -113,6 +127,7 @@ export const wordHunt = [
   },
   {
     id: "team-board",
+    pictureAlt: "A number display beside a football pitch shows two goals to one.",
     clue: "The score is two goals to one. What can you look at beside the pitch to see both teams' scores?",
     choices: ["calendar", "timetable", "scoreboard"],
     answer: "scoreboard",

@@ -1,10 +1,10 @@
-import { wordHunt, sentenceBuilder } from './kids.js';
+import { wordHunt, sentenceBuilder } from './kids.js?v=2';
 import { messageDesk } from './adults.js';
 
 const games = {
   'word-hunt': {
     title: 'Word Hunt', category: 'Children · Vocabulary', style: 'hunt', items: wordHunt,
-    directions: 'Read the clue and choose the word that fits.'
+    directions: 'Look at the picture, read the clue and choose the word that fits.'
   },
   'sentence-builder': {
     title: 'Sentence Builder', category: 'Children · Grammar', style: 'build', items: sentenceBuilder,
@@ -86,11 +86,20 @@ function progress() {
 }
 
 function sentenceControls(item, finish) {
-  const controls = node('div');
+  const controls = node('div', '', 'sentence-workbench');
   const label = node('span', 'Your sentence', 'game-builder-label');
   const tray = node('div', '', 'game-tray');
+  label.id = 'sentence-label';
+  tray.setAttribute('role', 'group');
+  tray.setAttribute('aria-labelledby', label.id);
+  const guides = node('span', '', 'sentence-guides');
+  guides.setAttribute('aria-hidden', 'true');
+  item.chunks.forEach(() => guides.append(node('i')));
+  tray.append(guides);
   const bank = node('div', '', 'tile-bank');
   const actions = node('div', '', 'game-actions');
+  const spokenSentence = inEnglish(node('span', '', 'sentence-spoken'));
+  spokenSentence.setAttribute('role', 'status');
   const selected = [];
   const order = shuffled(item.chunks.map((_, i) => i));
   if (order.every((index, i) => index === i)) order.push(order.shift());
@@ -100,33 +109,54 @@ function sentenceControls(item, finish) {
   }, 'game-primary');
   check.disabled = true;
 
-  function renderTray() {
-    tray.replaceChildren();
-    for (const index of selected) {
-      const tile = inEnglish(button(item.chunks[index], () => {
-        selected.splice(selected.indexOf(index), 1);
-        bankButtons.get(index).disabled = false;
-        renderTray();
-        bankButtons.get(index).focus();
-      }));
-      tray.append(tile);
-    }
+  function updateSentence() {
+    guides.hidden = selected.length > 0;
     check.disabled = selected.length !== order.length;
+    spokenSentence.textContent = selected.map(index => item.chunks[index]).join(' ');
   }
 
-  const bankButtons = new Map();
-  for (const index of order) {
-    const tile = inEnglish(button(item.chunks[index], () => {
+  function placeTile(origin, target) {
+    const face = target.firstElementChild;
+    if (!face.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    face.getAnimations?.().forEach(animation => animation.cancel());
+    const destination = face.getBoundingClientRect();
+    const x = origin.left - destination.left;
+    const y = origin.top - destination.top;
+    // Only the painted face travels. The real touch and keyboard target is ready immediately.
+    face.animate([
+      { transform: 'translate(' + x + 'px,' + y + 'px) scale(.98)', zIndex: 2 },
+      { transform: 'translate(0,0) scale(1)', zIndex: 2 }
+    ], { duration: 240, easing: 'cubic-bezier(.22,.76,.25,1)' });
+  }
+
+  for (const [position, index] of order.entries()) {
+    const bankTile = inEnglish(button('', () => {
+      const start = bankTile.firstElementChild.getBoundingClientRect();
       selected.push(index);
-      tile.disabled = true;
-      renderTray();
+      bankTile.disabled = true;
+      bankTile.firstElementChild.getAnimations?.().forEach(animation => animation.cancel());
+      tray.append(sentenceTile);
+      updateSentence();
       (bank.querySelector('button:enabled') || check).focus({ preventScroll:true });
-    }));
-    bankButtons.set(index, tile);
-    bank.append(tile);
+      placeTile(start, sentenceTile);
+    }, 'sentence-tile'));
+    const sentenceTile = inEnglish(button('', () => {
+      const start = sentenceTile.firstElementChild.getBoundingClientRect();
+      selected.splice(selected.indexOf(index), 1);
+      sentenceTile.remove();
+      bankTile.disabled = false;
+      updateSentence();
+      bankTile.focus({ preventScroll:true });
+      placeTile(start, bankTile);
+    }, 'sentence-tile'));
+    for (const tile of [bankTile, sentenceTile]) {
+      tile.dataset.ink = position % 4;
+      tile.append(node('span', item.chunks[index], 'sentence-tile-face'));
+    }
+    bank.append(bankTile);
   }
   actions.append(check);
-  controls.append(label, tray, bank, actions);
+  controls.append(label, tray, bank, actions, spokenSentence);
   return controls;
 }
 
@@ -152,7 +182,22 @@ function showQuestion(moveFocus) {
   panel.replaceChildren(progress());
   const prompt = inEnglish(node('h2', item.clue || item.situation, 'game-prompt'));
   prompt.tabIndex = -1;
-  panel.append(prompt);
+  if (gameId === 'word-hunt') {
+    const clue = node('div', '', 'hunt-clue');
+    const picture = node('img', '', 'hunt-picture');
+    picture.alt = item.pictureAlt;
+    picture.width = 320;
+    picture.height = 320;
+    picture.addEventListener('error', () => {
+      picture.remove();
+      clue.classList.add('hunt-text-only');
+    }, { once:true });
+    picture.src = './pictures/' + item.id + '.webp';
+    clue.append(prompt, picture);
+    panel.append(clue);
+  } else {
+    panel.append(prompt);
+  }
   if (gameId === 'message-desk') {
     const message = inEnglish(node('p', '', 'game-message'));
     const [before, after] = item.message.split('___');

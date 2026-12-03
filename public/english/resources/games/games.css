@@ -55,6 +55,31 @@ html[data-theme="light"] [data-style="desk"] { --accent:#326478; }
 .game-choices button.is-answer { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 14%,var(--paper)); }
 .game-choices button.is-missed { border-style:dashed; }
 .game-choices button:disabled:not(.is-answer) { color:var(--copy); }
+.hunt-clue {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,13.5rem); gap:clamp(1rem,2vw,1.6rem);
+  align-items:center; margin-block:.65rem 1.2rem;
+}
+.hunt-clue .game-prompt { margin:0; }
+.hunt-picture {
+  width:100%; height:auto; aspect-ratio:1; object-fit:contain; border-radius:12px;
+  display:block; background:#f2e9d6; border:1px solid color-mix(in srgb,var(--honey) 38%,var(--paper));
+}
+.hunt-text-only { grid-template-columns:minmax(0,1fr); }
+[data-style="hunt"] .game-choices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+[data-style="hunt"] .game-choices button { padding-inline:.55rem; text-align:center; }
+@media (max-width:580px) {
+  .hunt-clue { grid-template-columns:1fr; gap:.8rem; margin-bottom:.85rem; }
+  .hunt-picture { width:min(100%,11.25rem); justify-self:center; }
+}
+@media (max-width:410px) {
+  [data-style="hunt"] .game-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  [data-style="hunt"] .game-choices button:last-child { grid-column:1/-1; justify-self:center; width:calc((100% - .55rem) / 2); }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .hunt-clue { grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr); margin-block:.4rem .7rem; }
+  .hunt-picture { width:min(100%,9rem); justify-self:end; }
+  .hunt-text-only { grid-template-columns:1fr; }
+}
 .game-builder-label { display:block; color:var(--copy); font-size:.94rem; font-weight:600; margin-bottom:.4rem; }
 .game-tray,.tile-bank,.game-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
 .game-tray { padding:.65rem; min-height:4.25rem; border-radius:10px; border:1px dashed var(--hairline); margin:0 0 .8rem; }

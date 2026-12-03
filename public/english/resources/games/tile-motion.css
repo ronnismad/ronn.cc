@@ -1,0 +1,52 @@
+.sentence-workbench .game-tray {
+  border:1px solid color-mix(in srgb, var(--accent) 47%, var(--paper));
+  border-radius:14px;
+  padding:.65rem;
+  margin-block-end:1rem;
+  background:linear-gradient(150deg, color-mix(in srgb, var(--accent) 9%, var(--paper)), var(--paper));
+  box-shadow:inset 0 2px 5px #00000012;
+}
+.sentence-guides { display:flex; gap:.45rem; width:100%; pointer-events:none; }
+.sentence-guides i {
+  width:3.1rem; height:2.7rem; min-width:0;
+  border:1px dashed color-mix(in srgb, var(--accent) 56%, transparent);
+  border-radius:8px;
+}
+.sentence-guides i:nth-child(2n) { width:3.9rem; }
+.sentence-workbench .game-builder-label { color:var(--accent); }
+.sentence-workbench button.sentence-tile {
+  --tile-color:#a8ceb2;
+  min-width:46px; max-width:100%; min-height:46px;
+  padding:0; border:0; background:transparent; border-radius:9px;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent; vertical-align:top;
+}
+.sentence-workbench [data-ink="1"].sentence-tile { --tile-color:#dfbc80; }
+.sentence-workbench [data-ink="2"].sentence-tile { --tile-color:#a9c7d9; }
+.sentence-workbench [data-ink="3"].sentence-tile { --tile-color:#d4aec4; }
+.sentence-tile-face {
+  display:grid; align-content:center; position:relative; min-height:46px;
+  padding:.45rem .9rem .55rem; border:1px solid var(--tile-color); border-radius:inherit;
+  color:#202a25; font-weight:650; background:var(--tile-color);
+  box-shadow:inset 0 1px 0 #ffffff60, inset 0 -3px 0 #29302b33, 0 2px 3px #00000024;
+  pointer-events:none; overflow-wrap:anywhere;
+}
+.sentence-workbench .tile-bank .sentence-tile:disabled { opacity:1; }
+.tile-bank .sentence-tile:disabled .sentence-tile-face {
+  color:var(--copy); border:1px dashed var(--hairline);
+  background:transparent; box-shadow:none;
+}
+.sentence-workbench button.sentence-tile:focus-visible { outline-offset:3px; }
+@media (hover:hover) {
+  .sentence-tile:enabled:hover .sentence-tile-face {
+    background:color-mix(in srgb, var(--tile-color) 86%, white);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sentence-tile-face { transform:none !important; } }
+.sentence-spoken {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+@media (forced-colors: active) {
+  .sentence-tile-face { color:ButtonText; background:ButtonFace; border:1px solid ButtonText; }
+  .tile-bank .sentence-tile:disabled .sentence-tile-face { color:GrayText; border-color:GrayText; }
+}
