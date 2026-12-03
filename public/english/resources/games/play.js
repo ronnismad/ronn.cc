@@ -1,5 +1,5 @@
 import { wordHunt, sentenceBuilder } from './kids.js?v=2';
-import { messageDesk } from './adults.js';
+import { messageDesk } from './adults.js?v=threads1';
 
 const games = {
   'word-hunt': {
@@ -12,7 +12,7 @@ const games = {
   },
   'message-desk': {
     title: 'Message Desk', category: 'Adults · Everyday English', style: 'desk', items: messageDesk,
-    directions: 'Read the situation and choose the words that complete the message.'
+    directions: 'Read each chat or email, then choose the reply that fits your goal.'
   }
 };
 
@@ -55,6 +55,21 @@ function shuffled(items) {
   return copy;
 }
 
+function freshDeck(items) {
+  const order = shuffled(items);
+  if (gameId !== 'message-desk' || !order.length) return order;
+  // Alternate formats so a five-message round gives practice in both.
+  const chats = order.filter(item => item.channel === 'chat');
+  const emails = order.filter(item => item.channel === 'email');
+  const [first, second] = order[0].channel === 'chat' ? [chats, emails] : [emails, chats];
+  const deck = [];
+  while (first.length || second.length) {
+    if (first.length) deck.push(first.pop());
+    if (second.length) deck.push(second.pop());
+  }
+  return deck;
+}
+
 function newRound(review, moveFocus = true) {
   inReview = review;
   if (review) {
@@ -64,7 +79,7 @@ function newRound(review, moveFocus = true) {
     if (round.length < 5) {
       // Finish the whole set before repeating, with recently seen items last in the next set.
       const recent = new Set([...previousBatch, ...round]);
-      deck = [...shuffled(game.items.filter(item => !recent.has(item))), ...shuffled(recent)];
+      deck = [...freshDeck(game.items.filter(item => !recent.has(item))), ...freshDeck(recent)];
       round.push(...deck.splice(0, 5 - round.length));
     }
     previousBatch = round;
@@ -169,18 +184,116 @@ function choiceControls(item, finish) {
         if (sibling.textContent === item.answer) sibling.classList.add('is-answer');
       }
       if (!correct) option.classList.add('is-missed');
-      const phrase = gameId === 'message-desk' ? item.message.replace('___', item.answer) : item.example;
-      finish(correct, phrase);
+      finish(correct, item.example);
     }));
     choices.append(option);
   }
   return choices;
 }
 
+function finishQuestion(item, correct, feedback, descriptions) {
+  if (!correct) missed.push(item);
+  const isLast = roundIndex === round.length - 1;
+  const next = button(isLast ? 'See results' : 'Next question', () => {
+    if (isLast) showResults();
+    else {
+      roundIndex++;
+      showQuestion(true);
+    }
+  }, 'game-primary');
+  const actions = node('div', '', 'game-actions');
+  actions.append(next);
+  feedback.tabIndex = -1;
+  feedback.setAttribute('role', 'group');
+  feedback.setAttribute('aria-labelledby', 'verdict');
+  feedback.setAttribute('aria-describedby', descriptions.join(' '));
+  panel.append(feedback, actions);
+  requestAnimationFrame(() => feedback.focus());
+}
+
+function showConversation(item, moveFocus) {
+  const thread = node('section', '', 'desk-thread');
+  thread.dataset.channel = item.channel;
+  thread.tabIndex = -1;
+  const bar = node('header', '', 'desk-bar');
+  const initials = item.sender.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+  const avatar = inEnglish(node('span', initials, 'desk-avatar'));
+  avatar.setAttribute('aria-hidden', 'true');
+  const contact = node('div', '', 'desk-contact');
+  const channel = node('span', item.channel === 'email' ? 'Email message' : 'Chat message', 'desk-kind');
+  channel.id = 'desk-channel';
+  const sender = inEnglish(node('strong', item.sender, 'desk-sender'));
+  sender.id = 'desk-sender';
+  contact.append(channel, sender);
+  bar.append(avatar, contact);
+  thread.append(bar);
+  thread.setAttribute('aria-labelledby', 'desk-channel desk-sender');
+  const descriptionIds = [];
+  if (item.channel === 'email') {
+    const subject = inEnglish(node('h2', item.subject, 'desk-subject'));
+    subject.id = 'desk-subject';
+    thread.append(subject);
+    descriptionIds.push(subject.id);
+  }
+  const stream = node('div', '', 'desk-stream');
+  const incoming = inEnglish(node('p', item.incoming, 'desk-incoming'));
+  incoming.id = 'desk-incoming';
+  stream.append(incoming);
+  thread.append(stream);
+  descriptionIds.push(incoming.id);
+  thread.setAttribute('aria-describedby', descriptionIds.join(' '));
+
+  const goalLabel = node('span', 'Your goal', 'desk-goal-label');
+  const goal = inEnglish(node('h2', item.situation, 'desk-task game-prompt'));
+  goal.id = 'desk-goal';
+  const choices = node('div', '', 'desk-choices game-choices');
+  choices.setAttribute('role', 'group');
+  choices.setAttribute('aria-label', 'Choose your reply');
+  choices.setAttribute('aria-describedby', goal.id);
+  for (const choice of shuffled(item.choices)) {
+    choices.append(inEnglish(button(choice.text, () => {
+      if (choices.hidden) return;
+      choices.hidden = true;
+      const correct = choice.text === item.answer;
+      const outgoing = node('div', '', 'desk-outgoing');
+      outgoing.append(node('span', 'Your reply', 'desk-speaker'), inEnglish(node('p', choice.text)));
+      stream.append(outgoing);
+      const feedback = node('div', '', 'game-feedback');
+      const verdict = node('strong', correct ? 'That reply fits.' : 'A reply that fits your goal');
+      verdict.id = 'verdict';
+      feedback.append(verdict);
+      const feedbackIds = [];
+      if (correct) {
+        const response = node('div', '', 'desk-followup');
+        response.id = 'desk-followup';
+        response.append(inEnglish(node('span', item.sender, 'desk-speaker')), inEnglish(node('p', item.followUp)));
+        stream.append(response);
+        feedbackIds.push(response.id);
+      } else {
+        const suggested = inEnglish(node('p', item.answer, 'correct-phrase'));
+        suggested.id = 'model-phrase';
+        feedback.append(suggested);
+        feedbackIds.push(suggested.id);
+      }
+      const tip = node('p', choice.feedback);
+      tip.id = 'answer-tip';
+      feedback.append(tip);
+      feedbackIds.push(tip.id);
+      finishQuestion(item, correct, feedback, feedbackIds);
+    })));
+  }
+  panel.append(thread, goalLabel, goal, choices);
+  if (moveFocus) thread.focus();
+}
+
 function showQuestion(moveFocus) {
   const item = round[roundIndex];
   panel.replaceChildren(progress());
-  const prompt = inEnglish(node('h2', item.clue || item.situation, 'game-prompt'));
+  if (gameId === 'message-desk') {
+    showConversation(item, moveFocus);
+    return;
+  }
+  const prompt = inEnglish(node('h2', item.clue, 'game-prompt'));
   prompt.tabIndex = -1;
   if (gameId === 'word-hunt') {
     const clue = node('div', '', 'hunt-clue');
@@ -198,22 +311,12 @@ function showQuestion(moveFocus) {
   } else {
     panel.append(prompt);
   }
-  if (gameId === 'message-desk') {
-    const message = inEnglish(node('p', '', 'game-message'));
-    const [before, after] = item.message.split('___');
-    const blank = node('span', '___');
-    blank.setAttribute('role','img');
-    blank.setAttribute('aria-label','blank');
-    message.append(before, blank, after);
-    panel.append(message);
-  }
   const feedback = node('div', '', 'game-feedback');
   let answered = false;
   function finish(correct, phrase) {
     if (answered) return;
     answered = true;
     controls.querySelectorAll('button').forEach(el => { el.disabled = true; });
-    if (!correct) missed.push(item);
     const verdict = node('strong', correct ? 'That’s right!' : 'Here’s the answer');
     const model = inEnglish(node('p', phrase, 'correct-phrase'));
     model.id = 'model-phrase';
@@ -228,26 +331,11 @@ function showQuestion(moveFocus) {
     const tip = node('p', item.tip);
     tip.id = 'answer-tip';
     feedback.append(tip);
-    const isLast = roundIndex === round.length - 1;
-    const next = button(isLast ? 'See results' : 'Next question', () => {
-      if (isLast) showResults();
-      else {
-        roundIndex++;
-        showQuestion(true);
-      }
-    }, 'game-primary');
-    const actions = node('div', '', 'game-actions');
-    actions.append(next);
-    panel.append(actions);
-    // Move keyboard focus to the feedback so that the next Tab reaches the next question.
-    feedback.tabIndex = -1;
-    feedback.setAttribute('role', 'group');
-    feedback.setAttribute('aria-labelledby', 'verdict');
-    feedback.setAttribute('aria-describedby', (gameId === 'word-hunt' ? 'answer-word ' : '') + 'model-phrase answer-tip');
-    requestAnimationFrame(() => feedback.focus());
+    const descriptionIds = gameId === 'word-hunt' ? ['answer-word', model.id, tip.id] : [model.id, tip.id];
+    finishQuestion(item, correct, feedback, descriptionIds);
   }
   const controls = gameId === 'sentence-builder' ? sentenceControls(item, finish) : choiceControls(item, finish);
-  panel.append(controls, feedback);
+  panel.append(controls);
   if (moveFocus) prompt.focus();
 }
 
