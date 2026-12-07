@@ -17,9 +17,10 @@ function replaceOne(source, before, after) {
 export function updateGenerator(source) {
   if (source.includes(marker)) throw new Error('This generator is already updated.');
   const eol = source.includes('\r\n') ? '\r\n' : '\n';
-  let updated = replaceOne(source,
-    "Create a pass offline for a learner taking one of Ronnie's longer practice tests. The 15-minute test is free.",
-    "Generate a 10-character access code for a learner taking one of Ronnie's longer practice tests. You need an internet connection. The 15-minute test is free.");
+  const originalCopy = "Create a pass offline for a learner taking one of Ronnie’s longer practice tests. The 15-minute test is free.";
+  const intro = source.includes(originalCopy) ? originalCopy : originalCopy.replace('’', "'");
+  let updated = replaceOne(source, intro,
+    "Generate a 10-character access code for a learner taking one of Ronnie’s longer practice tests. You need an internet connection. The 15-minute test is free.");
   updated = replaceOne(updated, originalClaims, originalClaims.replace(',keys}', ',keys,' + marker + '}'));
   updated = replaceOne(updated, tokenLine, [
     tokenLine,
@@ -43,7 +44,8 @@ export function updateGenerator(source) {
     "          codeStatus.textContent = 'Could not register a short code. Check your internet connection and try again.';",
     "          return;",
     "        }",
-    "        if (request !== revision) return;"
+    "        if (request !== revision) return;",
+    "        codeStatus.textContent = '';"
   ].join(eol));
   updated = replaceOne(updated, 'output.value = token;', 'output.value = shortCode;');
   updated = replaceOne(updated, '+ token +', '+ shortCode +');
