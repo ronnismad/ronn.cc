@@ -1,5 +1,7 @@
-import publicKey from './ielts-verification-key.json';
+import publicKey from './ielts-verification-key.json' with { type: 'json' };
 import { assessWriting } from './writing.mjs';
+import { aliasService, issuePurpose, normalizeCode } from './ielts-short-code.mjs';
+export { IeltsCodeAliases } from './ielts-code-aliases.mjs';
 export { WritingBudget } from './writing-budget.mjs';
 
 const tests = '/english/tests/';
@@ -60,31 +62,97 @@ async function authorized(request, acceptable) {
   return null;
 }
 
-async function access(request, url) {
+function inputGuard(request, url) {
   if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, { Allow: 'POST' });
   if ((request.headers.has('Origin') && request.headers.get('Origin') !== url.origin) ||
       request.headers.get('Sec-Fetch-Site') === 'cross-site') return json({ error: 'Open this test directly before entering a code.' }, 403);
-  if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) return json({ error: 'Use a JSON request.' }, 415);
-  let data;
+  if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
+    return json({ error: 'Use a JSON request.' }, 415);
+}
+
+async function readCodeBody(request) {
+  if (Number(request.headers.get('Content-Length')) > 4096) throw new RangeError('Code is too long.');
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  let length = 0;
+  const chunks = [];
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > 4096) { await reader.cancel(); throw new RangeError('Code is too long.'); }
+    chunks.push(value);
+  }
+  return new Response(new Blob(chunks)).json();
+}
+
+function aliasRequest(path, body) {
+  return new Request('https://ielts-code-aliases.internal/' + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+}
+
+const unavailable = () => json({ error: 'The code service is temporarily unavailable.' }, 503, { 'Retry-After': '60' });
+
+const codeRateKey = (request, action) => action + ':' + (request.headers.get('CF-Connecting-IP') || 'unknown');
+
+async function issueAlias(request, env) {
+  // The standalone, locally opened generator has an opaque Origin. This is
+  // only browser compatibility, not authentication: its signed purpose is.
+  if (request.headers.get('Origin') !== 'null') return json({ error: 'Open the local IELTS code generator.' }, 403);
+  const cors = { 'Access-Control-Allow-Origin': 'null', Vary: 'Origin' };
+  const reply = (body, status = 200, extra = {}) => json(body, status, { ...cors, ...extra });
+  if (request.method === 'OPTIONS') {
+    const headers = (request.headers.get('Access-Control-Request-Headers') || '').split(',')
+      .map(name => name.trim().toLowerCase()).filter(Boolean);
+    if (request.headers.get('Access-Control-Request-Method') !== 'POST' || headers.some(name => name !== 'content-type'))
+      return reply({ error: 'Only JSON POST is allowed.' }, 403);
+    return new Response(null, { status: 204, headers: {
+      ...privateHeaders, ...cors, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type',
+      Vary: 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers'
+    } });
+  }
+  if (request.method !== 'POST') return reply({ error: 'Use POST.' }, 405, { Allow: 'POST, OPTIONS' });
+  if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
+    return reply({ error: 'Use a JSON request.' }, 415);
+  const failed = () => reply({ error: 'The code service is temporarily unavailable.' }, 503, { 'Retry-After': '60' });
   try {
-    if (Number(request.headers.get('Content-Length')) > 4096) return json({ error: 'Code is too long.' }, 400);
-    const reader = request.body?.getReader();
-    if (!reader) return json({ error: 'Enter your code.' }, 400);
-    let length = 0;
-    const chunks = [];
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      length += value.byteLength;
-      if (length > 4096) { await reader.cancel(); return json({ error: 'Code is too long.' }, 400); }
-      chunks.push(value);
-    }
-    data = await new Response(new Blob(chunks)).json();
-  } catch { return json({ error: 'Enter your code.' }, 400); }
+    const rate = await env.IELTS_CODE_RATE.limit({ key: codeRateKey(request, 'issue') });
+    if (!rate.success) return reply({ error: 'Too many code requests. Try again in a minute.' }, 429, { 'Retry-After': '60' });
+    let data;
+    try { data = await readCodeBody(request); } catch { return reply({ error: 'Supply a valid signed issuance proof.' }, 400); }
+    const token = typeof data?.token === 'string' ? data.token.trim() : '';
+    const claims = await verify(token);
+    if (claims?.purpose !== issuePurpose) return reply({ error: 'The issuance proof is invalid or has expired.' }, 403);
+    const stored = await aliasService(env).fetch(aliasRequest('issue', { token, expires: claims.exp }));
+    if (!stored.ok) return failed();
+    const { code } = await stored.json();
+    if (!normalizeCode(code)) return failed();
+    return reply({ code, expires: claims.exp, scope: claims.scope });
+  } catch { return failed(); }
+}
+
+async function access(request, url, env) {
+  const denied = inputGuard(request, url);
+  if (denied) return denied;
+  let data;
+  try { data = await readCodeBody(request); }
+  catch (e) { return json({ error: e instanceof RangeError ? 'Code is too long.' : 'Enter your code.' }, 400); }
   if (!modes.includes(data?.mode) || typeof data.code !== 'string') return json({ error: 'Choose a test and enter your code.' }, 400);
-  const token = data.code.trim();
+  let token = data.code.trim();
+  const alias = normalizeCode(token);
+  if (alias) {
+    try {
+      const rate = await env.IELTS_CODE_RATE.limit({ key: codeRateKey(request, 'redeem') });
+      if (!rate.success) return json({ error: 'Too many code attempts. Try again in a minute.' }, 429, { 'Retry-After': '60' });
+      const stored = await aliasService(env).fetch(aliasRequest('resolve', { code: alias }));
+      if (stored.status === 404) token = '';
+      else if (stored.ok) ({ token } = await stored.json());
+      else return unavailable();
+    } catch { return unavailable(); }
+  }
   const claims = await verify(token);
-  if (!claims) return json({ error: 'This code is invalid or has expired. Check the code or ask Ronnie for a new one.' }, 403);
+  if (!claims || (!alias && claims.purpose === issuePurpose)) return json({ error: 'This code is invalid or has expired. Check the code or ask Ronnie for a new one.' }, 403);
   if (!canUse(claims, data.mode)) return json({ error: 'This code is for a different test. Use the code for the test you selected.' }, 403);
   const headers = new Headers(privateHeaders);
   const maxAge = claims.exp - Math.floor(Date.now() / 1000);
@@ -162,7 +230,8 @@ export default {
     if (!url.pathname.startsWith(tests)) return env.ASSETS.fetch(request);
     const path = url.pathname.slice(tests.length);
     if (path === 'api/writing') return assessWriting(request, env);
-    if (path === 'api/access') return access(request, url);
+    if (path === 'api/access') return access(request, url, env);
+    if (path === 'api/access/issue') return issueAlias(request, env);
     const file = fileFor(path, url);
     if (file) return serveRestricted(request, url, file, env.ASSETS);
     if (path === 'api/bank') return json({ error: 'Choose a supported test.' }, 400);
