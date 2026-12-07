@@ -11,11 +11,21 @@
     "name": "WRITING_RATE",
     "namespace_id": "2601204",
     "simple": { "limit": 8, "period": 60 }
+  }, {
+    "name": "IELTS_CODE_RATE",
+    "namespace_id": "2601205",
+    "simple": { "limit": 10, "period": 60 }
   }],
   "durable_objects": {
-    "bindings": [{ "name": "WRITING_BUDGET", "class_name": "WritingBudget" }]
+    "bindings": [
+      { "name": "WRITING_BUDGET", "class_name": "WritingBudget" },
+      { "name": "IELTS_CODE_ALIASES", "class_name": "IeltsCodeAliases" }
+    ]
   },
-  "migrations": [{ "tag": "writing-budget-v1", "new_sqlite_classes": ["WritingBudget"] }],
+  "migrations": [
+    { "tag": "writing-budget-v1", "new_sqlite_classes": ["WritingBudget"] },
+    { "tag": "ielts-code-aliases-v1", "new_sqlite_classes": ["IeltsCodeAliases"] }
+  ],
 
   "assets": {
     // Folder containing your site files, relative to this config.

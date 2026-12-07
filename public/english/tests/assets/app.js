@@ -185,13 +185,16 @@
 
   function askForCode(scope) {
     const label = scope === 'full' ? 'full mock' : '30-minute test';
+    const subject = encodeURIComponent('IELTS access request: ' + label);
+    const message = encodeURIComponent('Hi Ronnie,\r\n\r\nCould I get an access code for the IELTS ' + label + '?\r\n\r\nThanks!');
+    const requestLink = 'mailto:sutanuchatterjee93@gmail.com?subject=' + subject + '&body=' + message;
     dialog.innerHTML = `<h2 id="dialog-title">Unlock the ${label}</h2>
-      <p class="muted">Paste the access code Ronnie sent you for this test.</p>
+      <p class="muted">Enter or paste the access code Ronnie sent you for this test.</p>
       <form class="access-form"><label for="test-code">Access code</label>
         <input id="test-code" class="short" name="code" type="text" required autocomplete="off" autocapitalize="off" spellcheck="false" autofocus aria-describedby="code-error">
         <p id="code-error" class="code-error" role="status"></p>
         <div class="row"><button type="submit" class="btn primary">Unlock test</button><button type="button" class="btn" id="cancel-code">Cancel</button></div>
-      </form><p class="small" style="margin-top:16px"><a href="/english/#teaching-contact-title" target="_blank" rel="noopener">Contact Ronnie for a code ↗</a></p>`;
+      </form><p class="small" style="margin-top:16px"><a href="${h(requestLink)}">Request an IELTS access code</a></p>`;
     return new Promise(resolve => {
       const form = dialog.querySelector('form');
       const input = form.elements.code;
@@ -222,6 +225,8 @@
             input.setAttribute('aria-invalid','true');
             feedback.textContent = 'This code is invalid, expired or for a different test. Check the code or ask Ronnie for a new one.';
             input.focus();
+          } else if (response.status === 429) {
+            feedback.textContent = 'Too many attempts. Wait a minute, then try again.';
           } else {
             feedback.textContent = 'The access service is unavailable. Please try again shortly.';
           }
