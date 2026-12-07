@@ -21,6 +21,7 @@ export function updateGenerator(source) {
   const intro = source.includes(originalCopy) ? originalCopy : originalCopy.replace('’', "'");
   let updated = replaceOne(source, intro,
     "Generate a 10-character access code for a learner taking one of Ronnie’s longer practice tests. You need an internet connection. The 15-minute test is free.");
+  updated = replaceOne(updated, "connect-src 'none';", 'connect-src https://ronn.cc/english/tests/api/access/issue;');
   updated = replaceOne(updated, originalClaims, originalClaims.replace(',keys}', ',keys,' + marker + '}'));
   updated = replaceOne(updated, tokenLine, [
     tokenLine,

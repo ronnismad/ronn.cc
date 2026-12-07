@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import { updateGenerator } from './update-ielts-generator.mjs';
 
 const fixture = `<!doctype html>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none';">
 <p>Create a pass offline for a learner taking one of Ronnie’s longer practice tests. The 15-minute test is free.</p>
 <script>
 async function generate() {
@@ -20,6 +21,7 @@ test('updater signs only the intended purpose and uses the short reply in both o
   assert.match(updated, /output.value = shortCode;/);
   assert.match(updated, /invitation = .* \+ shortCode \+/);
   assert.match(updated, /credentials:'omit'/);
+  assert.match(updated, /connect-src https:\/\/ronn\.cc\/english\/tests\/api\/access\/issue;/);
   assert.match(updated, /JSON.stringify\(\{token\}\)/);
   assert.doesNotMatch(updated, /Create a pass offline/);
   assert.doesNotThrow(() => new vm.Script(updated.split('<script>')[1].split('</script>')[0]));
