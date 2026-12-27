@@ -1,6 +1,6 @@
 .home-settings { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:.75rem; }
 .home { padding-top:1rem; }
-.home-primary { position:sticky; top:.5rem; z-index:10; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); padding:.4rem; border:1px solid var(--line); border-radius:8px; background:var(--panel); box-shadow:0 8px 25px #0002; gap:.2rem; }
+.home-primary { position:sticky; top:.5rem; z-index:10; display:grid; grid-template-columns:repeat(7,minmax(max-content,1fr)); padding:.4rem; border:1px solid var(--line); border-radius:8px; background:var(--panel); box-shadow:0 8px 25px #0002; gap:.2rem; }
 .home-primary a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:.4rem; color:var(--fg); text-decoration:none; font-size:.95rem; line-height:1.4; border-radius:4px; }
 .home-primary a:hover { background:var(--raised); color:var(--teal); }
 @media(max-width:640px) { .home-primary { grid-template-columns:repeat(3,minmax(0,1fr)); } .home-primary a { font-size:.85rem; } }

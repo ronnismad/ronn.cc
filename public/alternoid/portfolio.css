@@ -20,7 +20,7 @@ html[data-theme="light"], html[data-theme="light"] body[data-page="alternoid"] {
   background: var(--bg);
 }
 html[data-theme="light"] body[data-page="alternoid"] .site-header { background: #ebebebcf; }
-html[data-theme="light"] body[data-page="alternoid"] :is(.division-link,.btn--solid,.nav a:hover,.wordmark) { color: var(--fg); }
+html[data-theme="light"] body[data-page="alternoid"] :is(.division-link,.btn--solid,.nav a:hover,.nav a.is-current,.wordmark) { color: var(--fg); }
 html[data-theme="light"] body[data-page="alternoid"] .btn--solid { background:var(--teal);border-color:#8c8c8c; }
 html[data-theme="light"] .division-link { text-decoration-color: #555; }
 html[data-theme="light"] .alternoid a:focus-visible { outline-color: var(--fg); }

@@ -50,7 +50,7 @@ body[data-page] .site-header .nav a.is-current { border-color: var(--teal-dim); 
 }
 @media (max-width: 1100px) {
   :root { --site-header-offset: 150px; }
-  body[data-page] .site-header .nav { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); width: 100%; order: 3; }
+  body[data-page] .site-header .nav { display: grid; grid-template-columns: repeat(7,minmax(max-content,1fr)); width: 100%; order: 3; }
   body[data-page] .site-header .nav a { font-size: .875rem; padding-inline: .25rem; }
 }
 body[data-page] .site-header .wordmark .wordmark-home { margin-top: .25rem; font: .75rem/1.3 var(--body); letter-spacing: 0; text-transform: none; color: var(--fg); }
@@ -114,6 +114,7 @@ body[data-page] .site-header .wordmark:hover .wordmark-home { color: var(--teal)
     max-height: calc(100dvh - 100px);
     overflow-y: auto;
   }
+  body[data-page] .site-header :is(.nav,.home-primary) a:last-child { grid-column: 1 / -1; }
   body[data-page] .home-site-header .home-primary { order: 3; width: 100%; }
   body[data-page] .site-header :is(.nav,.home-primary) a { min-height: 44px; font: .875rem/1.4 var(--body); padding: .4rem .15rem; }
 }
