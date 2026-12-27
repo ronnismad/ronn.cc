@@ -1,3 +1,9 @@
+/* Keep section links clear of the global header without covering the page on phones. */
+.cv-wrap .cv-jump { top: var(--site-header-offset); }
+@media (max-width: 1100px), (max-height: 640px) {
+  .cv-wrap .cv-jump { position: static; }
+  body .cv-wrap :is(.cv-section, .work-grid article[id]) { scroll-margin-top: 1rem; }
+}
 /* The first screen contains the profile, direct CV downloads and a compact portrait. */
 body .cv-wrap .cv-profile {
   display: grid;
@@ -103,4 +109,41 @@ body main .cv-highlights-grid h3 { color: var(--fg); font: 600 clamp(1.1rem,1.6v
 @media print {
   .cv-profile-photo { max-width: 135px; }
   .cv-highlights-grid article { break-inside: avoid; }
+}
+
+/* Two full-width projects followed by the shorter work samples. */
+.work-grid .work-feature { grid-column: 1 / -1; min-width: 0; }
+.work-grid .charging-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.charging-copy { overflow-wrap: anywhere; }
+.charging-copy h3 { margin: .7rem 0 1rem; text-wrap: balance; }
+.charging-copy p { line-height: 1.65; margin-bottom: .9rem; max-width: 65ch; }
+.charging-copy strong { font-weight: 550; color: var(--fg); }
+.charging-copy a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--teal); text-underline-offset: .25em; }
+.coupling-plot { margin: 0 auto; width: 100%; max-width: 27rem; color: var(--fg); }
+.coupling-plot figcaption, .coupling-key { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.coupling-plot figcaption { justify-content: space-between; margin-bottom: .65rem; }
+.coupling-plot figcaption strong { font-weight: 550; }
+.coupling-key, .coupling-axis, .coupling-plot small { font: .875rem/1.5 var(--body); }
+.coupling-key span { display: inline-flex; align-items: center; gap: .4rem; }
+.coupling-key span::before { content: ""; width: .6rem; border-top: .6rem solid currentColor; border-radius: 50%; }
+.coupling-key span + span::before { width: 1.3rem; border-top: .15rem solid var(--teal); border-radius: 0; }
+.coupling-plot svg { display: block; width: 100%; height: auto; font-family: var(--body); font-variant-numeric: tabular-nums; }
+.coupling-axis, .coupling-plot small { display: block; text-align: center; margin-top: .45rem; }
+.coupling-plot small { color: var(--muted); border-top: 1px solid var(--line); margin-top: .85rem; padding-top: .85rem; }
+@media (min-width: 820px) {
+  .work-grid .charging-case { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 1fr); }
+  .work-grid .work-feature:has(.meta-art) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 1fr);
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+    justify-items: start;
+  }
+  .work-feature .meta-art { grid-column: 2; grid-row: 1 / 6; justify-self: center; margin: 0; }
+  .work-feature .meta-art + h3 { margin-top: .7rem; }
+  .work-feature .work-note + .text-link { padding-block: .7rem; }
 }

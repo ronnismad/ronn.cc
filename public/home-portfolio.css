@@ -25,6 +25,7 @@ html[data-theme="light"] .home .home-weather { opacity: .32; }
   max-width: 76rem;
   gap: clamp(1.4rem, 2.6vw, 2.25rem);
 }
+.home__inner > main { display: flex; flex-direction: column; gap: inherit; }
 
 .home-introduction {
   display: grid;
@@ -195,14 +196,24 @@ html[data-theme="light"] .track-wave { filter: brightness(.38); }
   inset: 0 0 0 67.3%;
   background: var(--detail-photo) var(--detail-position) / var(--detail-size) no-repeat;
 }
-.project-media--research > img, .project-media--workshop > img {
+@supports (background-image: image-set(url("") type("image/webp"))) {
+  .project-media--research {
+    --detail-photo: image-set(url("/img/sutanu-research-portrait-640.webp") type("image/webp"), url("/img/sutanu-research-portrait.jpg") type("image/jpeg"));
+  }
+  @media (min-resolution: 1.5dppx), (min-width: 480px) and (max-width: 1099px) {
+    .project-media--research {
+      --detail-photo: image-set(url("/img/sutanu-research-portrait-962.webp") type("image/webp"), url("/img/sutanu-research-portrait.jpg") type("image/jpeg"));
+    }
+  }
+}
+.project-media--research img, .project-media--workshop > img {
   position: absolute;
   inset: 0 auto 0 0;
   width: 66.5%;
   height: 100%;
   object-fit: cover;
 }
-.project-media--research > img { object-position: center 44%; }
+.project-media--research img { object-position: center 44%; }
 .project-media--workshop > img { object-position: center 60%; }
 .project-figure .credit {
   display: flex;
@@ -355,6 +366,9 @@ html[lang="zh-CN"] :is(.home-intro-line, .home-intro-detail) { line-height: 1.55
   }
   .home-introduction { gap: 1rem; padding-top: .5rem; }
   .home-signature .logo { display: none; }
+  .home-profile-actions { column-gap: clamp(.6rem, 3.5vw, 1rem); font-size: .9375rem; }
+  .home-profile-actions .home-primary-action { padding-inline: .7rem; }
+  html[lang="ru"] .home-profile-actions .home-primary-action { flex-basis: 100%; justify-content: center; }
   .home-signature .home__legal {
     margin: 0;
     font: 400 clamp(1.95rem, 8.3vw, 2.65rem)/1.2 var(--heading-serif);
@@ -410,4 +424,8 @@ html[lang="zh-CN"] :is(.home-intro-line, .home-intro-detail) { line-height: 1.55
   .home-intro-line { font-size: 1.22rem; line-height: 1.32; }
   .home-intro-detail { margin-top: .4rem; line-height: 1.48; }
   .home-disciplines { margin-block: .75rem; }
+}
+@media (max-width: 359px) {
+  .home-profile-actions { column-gap: .5rem; font-size: .875rem; }
+  .home-profile-actions .home-primary-action { padding-inline: .45rem; }
 }

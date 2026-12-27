@@ -18,9 +18,25 @@
     };
     setOpen(false);
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    // Match the tab order to the small-screen layout. On desktop the links
+    // precede preferences, on mobile they follow the disclosure button.
+    const afterNav = nav.nextElementSibling;
     header.append(toggle);
+    const placeMenu = () => {
+      if (mobile.matches) toggle.after(nav);
+      else header.insertBefore(nav, afterNav || toggle);
+    };
+    placeMenu();
     header.dataset.menuReady = '';
-    nav.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || !mobile.matches) return;
+      if (link.target === '_blank') toggle.focus({ preventScroll: true });
+      setOpen(false);
+    });
+    header.addEventListener('focusout', event => {
+      if (mobile.matches && event.relatedTarget && !header.contains(event.relatedTarget)) setOpen(false);
+    });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && mobile.matches && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
@@ -31,8 +47,11 @@
       if (mobile.matches && !header.contains(event.target)) setOpen(false);
     });
     mobile.addEventListener('change', () => {
+      const focused = document.activeElement;
       setOpen(false);
-      if (!mobile.matches && document.activeElement === toggle) nav.querySelector('a')?.focus({ preventScroll: true });
+      placeMenu();
+      if (mobile.matches && nav.contains(focused)) toggle.focus({ preventScroll: true });
+      if (!mobile.matches && focused === toggle) nav.querySelector('a')?.focus({ preventScroll: true });
     });
   }
   const updateOffset = () => {

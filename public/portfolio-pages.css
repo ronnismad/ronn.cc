@@ -47,7 +47,8 @@
 .publication-actions a { display: inline-flex; align-items: center; min-height: 44px; }
 .copy-button { cursor: pointer; background: transparent; color: #b8ccc2; border: 1px solid #a9c9c22b; border-radius: 6px; padding: .4rem .8rem; font: .78rem var(--mono); }
 .copy-button:hover { border-color: var(--teal); background: #a9c9c20a; }
-.copy-status { color: var(--teal); min-height: 1.6em; font-size: .85rem; }
+.copy-status { color: var(--teal); min-height: 1.6em; font-size: .85rem; overflow-wrap: anywhere; }
+.copy-manual { display: block; margin-top: .4rem; color: var(--fg); user-select: all; -webkit-user-select: all; }
 .manuscript-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .manuscript { padding: 1.5rem; border: 1px dashed #a9c9c240; border-radius: 14px; background: #a9c9c204; }
 .manuscript h3 { font-size: 1.1rem; line-height: 1.5; }

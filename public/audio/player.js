@@ -583,16 +583,19 @@
     arm.style.setProperty("--arm-rot", angle.toFixed(2) + "deg");
   }
 
+  function setTimeLabel(element, time) {
+    const text = fmtTime(time);
+    if (element && element.textContent !== text) element.textContent = text;
+  }
+
   function syncProgress() {
     const dur = audio.duration;
     const cur = audio.currentTime;
     const pct = Number.isFinite(dur) && dur > 0 ? (cur / dur) * 100 : 0;
     if (els.seekFill) els.seekFill.style.width = pct + "%";
     if (els.seekKnob) els.seekKnob.style.left = pct + "%";
-    if (els.seekCurrent) els.seekCurrent.textContent = fmtTime(cur);
-    if (els.seekDuration) {
-      els.seekDuration.textContent = Number.isFinite(dur) ? fmtTime(dur) : "0:00";
-    }
+    setTimeLabel(els.seekCurrent, cur);
+    setTimeLabel(els.seekDuration, dur);
     if (els.miniProgress) els.miniProgress.style.width = pct + "%";
     if (els.seek) {
       els.seek.setAttribute("aria-valuenow", String(Math.round(pct)));
@@ -603,10 +606,7 @@
     }
     if (state.index >= 0 && Number.isFinite(dur) && dur > 0) {
       const row = els.list && els.list.querySelector('.row[data-index="' + state.index + '"] .row__time-text');
-      if (row) row.textContent = fmtTime(dur);
-    }
-    if (els.heroKicker && !audio.paused) {
-      els.heroKicker.textContent = "Now playing";
+      setTimeLabel(row, dur);
     }
     updateTonearm();
   }
@@ -734,7 +734,7 @@
     const pct = Math.min(1, Math.max(0, ratio)) * 100;
     if (els.seekFill) els.seekFill.style.width = pct + "%";
     if (els.seekKnob) els.seekKnob.style.left = pct + "%";
-    if (els.seekCurrent) els.seekCurrent.textContent = fmtTime(target);
+    setTimeLabel(els.seekCurrent, target);
     applySeekTime(target);
   }
 
@@ -793,6 +793,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function skipShortcut(event) {
+    return event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey;
+  }
+
   function bindList() {
     if (!els.list) return;
     els.list.addEventListener("click", (e) => {
@@ -811,6 +815,7 @@
       loadTrack(index, true);
     });
     els.list.addEventListener("keydown", (e) => {
+      if (skipShortcut(e)) return;
       if (e.key !== "Enter" && e.key !== " ") return;
       const main = e.target.closest(".row__main");
       if (!main) return;
@@ -875,6 +880,7 @@
       }
 
       els.seek.addEventListener("keydown", (e) => {
+        if (skipShortcut(e)) return;
         if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
         const step = e.shiftKey ? 15 : 5;
         const jump = (t) => {
@@ -913,6 +919,7 @@
       };
       miniText.addEventListener("click", jump);
       miniText.addEventListener("keydown", (e) => {
+        if (skipShortcut(e)) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           jump();
@@ -1044,14 +1051,12 @@
   }
 
   function bindKeys() {
-    document.addEventListener("keydown", (e) => {
-      const tag = (e.target && e.target.tagName) || "";
-      if (["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(tag)) return;
-      if (e.target?.closest?.('.video-rail, [role="button"]')) return;
-      if (e.target && e.target.isContentEditable) return;
-
-      if (e.target && e.target.closest && e.target.closest("#seek")) return;
-
+    const player = document.getElementById("listen");
+    if (!player) return;
+    player.addEventListener("keydown", (e) => {
+      // Keep the slider, track list and buttons on their own keyboard controls.
+      if (e.target !== player || skipShortcut(e)) return;
+      if (e.repeat && (e.code === "Space" || e.code === "KeyM" || e.shiftKey)) return;
       if (e.code === "Space") {
         e.preventDefault();
         togglePlay();
@@ -1076,6 +1081,7 @@
         );
         if (target != null) applySeekTime(target);
       } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
         audio.muted = !audio.muted;
         syncMuteUI();
       }
@@ -1183,6 +1189,7 @@
       if (next) next.addEventListener("click", () => scrollByCards(1));
 
       rail.addEventListener("keydown", (event) => {
+        if (skipShortcut(event)) return;
         if (event.target !== rail) return;
         if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
           event.preventDefault();
@@ -1233,6 +1240,7 @@
 
       track.tabIndex = 0;
       track.addEventListener("keydown", (e) => {
+        if (skipShortcut(e)) return;
         const step = (rail.querySelector(".video-card")?.getBoundingClientRect().width || 220) + 16;
         if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
           e.preventDefault();

@@ -27,6 +27,7 @@
 .release-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
 .release-card:disabled { opacity: .65; cursor: wait; }
 .audio-layout { scroll-margin-top: 1rem; }
+.audio-layout:focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 1rem; }
 .audio-page .row__meta, .audio-page .row__time { color: #aebfb6; }
 .audio-page .track-panel { background: #1d2021a6; border-color: #a9c9c22e; }
 .audio-work { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
