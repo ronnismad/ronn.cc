@@ -5,44 +5,23 @@
 <script src="/preferences-init.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alternoid — Ronn</title>
-<meta name="description" content="Alternoid Corporation">
+<meta name="description" content="Explore my work in audio electronics, auditory stimulation, mixing and mastering at Alternoid.">
 <meta name="theme-color" content="#17191A">
 <meta property="og:title" content="Alternoid — Sutanu Chatterjee">
-<meta property="og:description" content="Alternoid Corporation">
+<meta property="og:description" content="Explore my work in audio electronics, auditory stimulation, mixing and mastering at Alternoid.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ronn.cc/alternoid">
+<meta property="og:url" content="https://ronn.cc/alternoid/">
+<link rel="canonical" href="https://ronn.cc/alternoid/">
+<link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/fonts/faces.css?v=20261119-geist">
 <link rel="stylesheet" href="/styles.css?v=20261119-geist">
-<style>
-  .coming-soon {
-    min-height: 50vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 1rem;
-  }
-  .coming-soon h2 {
-    margin: 0;
-    font-family: var(--display);
-    font-variation-settings: "wdth" 110, "wght" 700;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    letter-spacing: -0.02em;
-    color: var(--fg);
-  }
-  .coming-soon p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 1.0625rem;
-  }
-</style>
 <link rel="stylesheet" href="/preferences-theme.css?v=1">
 <link rel="stylesheet" href="/preferences.css?v=20261119-type">
 <link rel="stylesheet" href="/typography.css?v=20261119-geist">
 <link rel="stylesheet" href="/site-header.css?v=20261119">
 <link rel="stylesheet" href="/responsive-polish.css?v=1">
 <link rel="stylesheet" href="/english/brand.css?v=1">
+<link rel="stylesheet" href="/alternoid/portfolio.css">
 </head>
 <body data-page="alternoid">
 
@@ -62,15 +41,39 @@
 <div class="site-preferences" role="group" aria-label="Appearance and language" translate="no"><select aria-label="Site language"><option value="en">English</option><option value="ru">Русский</option><option value="zh">中文</option></select><button type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode"><span data-theme-icon aria-hidden="true">☼</span></button></div>
 </header>
 
-<main class="wrap">
+<main class="wrap alternoid">
+  <header class="alternoid-intro">
+    <h1><img src="/alternoid/alternoid.svg" width="1900" height="420" alt="Alternoid" translate="no"></h1>
+    <div>
+      <p>Explore my work in audio electronics, auditory stimulation, mixing and mastering at Alternoid.</p>
+      <a class="btn btn--solid" href="https://alternoid.cc/">Visit alternoid.cc <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-  <section class="coming-soon placeholder-panel" aria-labelledby="page-title">
-    <p class="eyebrow">In progress</p>
-    <h1 class="page-title" id="page-title">Alternoid</h1>
-    <p>Alternoid Corporation is on its way.</p>
-    <div class="page-actions"><a class="btn btn--solid" href="/#selected-title">Explore my work</a><a class="btn" href="/contact/">Get in touch</a></div>
+  <section aria-labelledby="divisions">
+    <h2 id="divisions">Audio engineering and research</h2>
+    <div class="division-list">
+      <a class="division" href="https://alternoid.cc/electronics">
+        <img src="/alternoid/circuit.svg" alt="" width="480" height="360">
+        <h3 translate="no">Alternoid Electronics</h3>
+        <p>VST plug-ins, audio software and hardware.</p>
+        <span class="division-link">Explore electronics <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="division" href="https://alternoid.cc/altermind?enter=1">
+        <img src="/alternoid/wave.svg" alt="" width="480" height="360">
+        <h3 translate="no">Altermind</h3>
+        <p>Design and run multistage auditory stimulation protocols in your browser.</p>
+        <small>Access code required</small>
+        <span class="division-link">Open Altermind <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="division" href="https://alternoid.cc/studios">
+        <img src="/alternoid/record.svg" alt="" width="480" height="360">
+        <h3 translate="no">Alternoid Studios</h3>
+        <p>Mixing and mastering for singles, EPs and albums.</p>
+        <span class="division-link">Explore the studio <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
   </section>
-
 </main>
 
 <footer class="foot foot--page">
@@ -80,6 +83,7 @@
 </footer>
 
 <script src="/locale-data.js?v=20261119" defer></script>
+<script src="/alternoid/locales.js" defer></script>
 <script src="/preferences.js?v=3" defer></script>
 <script src="/site-header.js?v=2" defer></script>
 </body>
